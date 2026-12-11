@@ -10,7 +10,7 @@ export function focusMain(target: 'main' | 'heading' = 'main') {
   el.focus({ preventScroll: target === 'heading' })
 }
 
-// شريط علوي ثابت: ملف المشروع وجدول (1-1)
+// شريط علوي ثابت: ملف المشروع وجدول (1-1) وغرفة الاجتماعات، مفتوحة دائمًا
 export function Topbar({ children }: { children?: ReactNode }) {
   const { pathname } = useLocation()
   const skip = (e: MouseEvent) => {
@@ -31,6 +31,7 @@ export function Topbar({ children }: { children?: ReactNode }) {
             ملف المشروع
           </NavLink>
           <NavLink to="/map">جدول (1-1)</NavLink>
+          <NavLink to="/room">غرفة الاجتماعات</NavLink>
         </nav>
         <span className="topbar-extra">{children}</span>
       </div>

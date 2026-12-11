@@ -8,7 +8,8 @@
     "dev": "npm run content && vite",
     "build": "npm run content && tsc --noEmit && vite build",
     "preview": "vite preview",
-    "check:content": "tsx --tsconfig scripts/tsconfig.json scripts/check-content.tsx"
+    "check:content": "tsx --tsconfig scripts/tsconfig.json scripts/check-content.tsx",
+    "test": "vitest run"
   },
   "dependencies": {
     "react": "18.3.1",
@@ -22,7 +23,8 @@
     "@vitejs/plugin-react": "4.3.4",
     "tsx": "4.19.2",
     "typescript": "5.6.3",
-    "vite": "5.4.11"
+    "vite": "5.4.11",
+    "vitest": "^2.1.8"
   },
   "engines": {
     "node": "22.x"

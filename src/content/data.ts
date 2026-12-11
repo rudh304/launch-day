@@ -17,3 +17,5 @@ export const GROUPS: { key: Group; ar: string; en: string }[] = [
   { key: 'close', ar: 'الإغلاق', en: 'Closing' },
 ]
 export const groupName = (g: Group) => GROUPS.find((x) => x.key === g)!.ar
+
+export const CHAPTER_NS = chapters.map((c) => c.n)

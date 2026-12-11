@@ -4,8 +4,18 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { Home } from './pages/Home'
 import { ChapterPage } from './pages/ChapterPage'
 import { MapPage } from './pages/MapPage'
+import { RoomHub } from './pages/room/RoomHub'
+import { MixedQuiz } from './pages/room/MixedQuiz'
+import { Traps } from './pages/room/Traps'
+import { CasePlay, CasesList } from './pages/room/Cases'
+import { IssueLog } from './pages/room/IssueLog'
+import { Opa } from './pages/room/Opa'
+import { Formulas } from './pages/room/Formulas'
+import { Night } from './pages/room/Night'
+import { SectionQuiz } from './pages/room/SectionQuiz'
 import { RouteFocus } from './components/RouteFocus'
 import './styles.css'
+import './room.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -15,6 +25,16 @@ createRoot(document.getElementById('root')!).render(
         <Route path="/" element={<Home />} />
         <Route path="/ch/:ch" element={<ChapterPage />} />
         <Route path="/map" element={<MapPage />} />
+        <Route path="/room" element={<RoomHub />} />
+        <Route path="/room/mixed" element={<MixedQuiz />} />
+        <Route path="/room/traps" element={<Traps />} />
+        <Route path="/room/cases" element={<CasesList />} />
+        <Route path="/room/cases/:id" element={<CasePlay />} />
+        <Route path="/room/issues" element={<IssueLog />} />
+        <Route path="/room/opa" element={<Opa />} />
+        <Route path="/room/formulas" element={<Formulas />} />
+        <Route path="/room/night" element={<Night />} />
+        <Route path="/room/section/:ch/:sec" element={<SectionQuiz />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>

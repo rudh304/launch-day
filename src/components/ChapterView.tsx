@@ -3,6 +3,7 @@ import type { Chapter, Section } from '../content/types'
 import { groupName } from '../content/data'
 import { Blocks } from './Blocks'
 import { Inline } from './Inline'
+import { sectionItems } from '../room/data'
 
 export function PageChip({ s }: { s: { pageLabel: string } }) {
   return <span className="page-chip">({s.pageLabel})</span>
@@ -38,6 +39,19 @@ export function SectionToc({ chapter }: { chapter: Chapter }) {
   )
 }
 
+// «اختبريني» أعلى القسم: أسئلته حسب page، ويختفي إن لم تكن له أسئلة
+function QuizMe({ ch, s }: { ch: number; s: Section }) {
+  const count = sectionItems(ch, s).length
+  if (!count) return null
+  return (
+    <p className="quiz-me">
+      <Link to={`/room/section/${ch}/${s.id}`} className="chip-link" aria-label={`اختبريني في ${s.num} (${count} سؤالًا)`}>
+        اختبريني · {count}
+      </Link>
+    </p>
+  )
+}
+
 export const hasItto = (chapter: Chapter) =>
   chapter.sections.some((s) => s.blocks.some((b) => b.t === 'itto'))
 
@@ -70,6 +84,7 @@ export function ChapterView({ chapter }: { chapter: Chapter }) {
 
       {chapter.sections.map((s) => (
         <section key={s.id} id={s.id} className={`sec${s.group ? ` g-${s.group}` : ''}`} aria-labelledby={`${s.id}-h`}>
+          <QuizMe ch={chapter.n} s={s} />
           <h2 id={`${s.id}-h`} data-c="h">
             <span className="sec-num">{s.num}</span> <Inline text={s.title} /> <PageChip s={s} />
           </h2>

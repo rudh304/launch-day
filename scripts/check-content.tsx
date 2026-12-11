@@ -5,7 +5,8 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { StaticRouter } from 'react-router-dom/server'
-import { CHAPTERS, loadChapters, readChapter, root } from './build-content'
+import { CHAPTERS, checkFormulas, loadChapters, loadRoom, readChapter, root } from './build-content'
+import { FORMULAS } from '../src/room/formulas'
 import { isSeparatorRow, sectionForPage, splitRow } from '../src/content/parse'
 import { buildMap } from '../src/content/map'
 import type { Chapter } from '../src/content/types'
@@ -214,6 +215,10 @@ const q = checkQuestions(chapters)
 const mapSrc = checkMap(chapters)
 const mapSite = await renderMap(mapSrc)
 const cov = checkCoverage(chapters)
+checkFormulas(chapters).forEach(err)
+const room = loadRoom(chapters)
+const ittoCards = room.cards.filter((c) => c.kind === 'itto').length
+if (ittoCards !== total.src[KEYS.indexOf('itto')]) err(`بطاقات OPA: ${ittoCards} من ITTO، والمتوقع ${total.src[KEYS.indexOf('itto')]}`)
 if (chapters.map((c) => c.n).join() !== CHAPTERS.join()) err('الفصول ليست بالترتيب 1 إلى 11')
 
 console.log('\n(الملف / الموقع)')
@@ -223,6 +228,7 @@ table.forEach((l) => console.log(l))
 console.log(
   `\nجدول (1-1): ${mapSrc.rows} / ${mapSite.areas} مجالات · ${mapSrc.total} / ${mapSite.procs} عملية (${mapSrc.perCol.join(' · ')})`,
 )
+console.log(`غرفة الاجتماعات: ${room.cards.length} بطاقة OPA (${ittoCards} ITTO) · ${FORMULAS.length} معادلة نصها حرفي من content/`)
 console.log(`الأسئلة: ${q.questions} سؤالًا، ${q.refs} مرجع صفحة (مع أجزاء القضايا)`)
 console.log(`COVERAGE.md: ${cov} صفحة`)
 
