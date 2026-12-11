@@ -23,8 +23,8 @@ const quoted = (s: string) => [...s.matchAll(/«([^»]+)»/g)].map((m) => m[1])
 
 export function parseStory(src: string, chapters: Chapter[]): Story {
   const lines = src.replace(/\r/g, '').split('\n')
-  const story: Story = { intro: [], introButtons: [], missions: [], closing: { heading: '', lines: [], tool: '', refs: [], button: '' } }
-  let part: 'head' | 'intro' | 'mission' | 'closing' | 'appendix' = 'head'
+  const story: Story = { notes: { start: '', missions: [], closing: '' }, intro: [], introButtons: [], missions: [], closing: { heading: '', lines: [], tool: '', refs: [], button: '' } }
+  let part: 'head' | 'intro' | 'mission' | 'closing' | 'notes' | 'appendix' = 'head'
   let mission: Mission | null = null
 
   lines.forEach((line, i) => {
@@ -46,7 +46,8 @@ export function parseStory(src: string, chapters: Chapter[]): Story {
       } else if (head.startsWith('الختام')) {
         story.closing.heading = head
         part = 'closing'
-      } else part = 'appendix'
+      } else if (head.startsWith('ملاحظات بخط اليد')) part = 'notes'
+      else part = 'appendix'
       return
     }
     if (part === 'intro') {
@@ -63,6 +64,12 @@ export function parseStory(src: string, chapters: Chapter[]): Story {
         s.tool = tool[1]
         s.refs = toolRefs(tool[1], chapters, at)
       } else throw new Error(`STORY.md ${at}: سطر غير متوقع في المهمة ${mission!.n}`)
+    } else if (part === 'notes') {
+      const m = t.match(/^- (البداية|الختام|المهمة (\d+)): «(.+)»$/)
+      if (!m) throw new Error(`STORY.md ${at}: سطر ملاحظة غير مفهوم`)
+      if (m[1] === 'البداية') story.notes.start = m[3]
+      else if (m[1] === 'الختام') story.notes.closing = m[3]
+      else story.notes.missions[Number(m[2]) - 1] = m[3]
     } else if (part === 'closing') {
       const q = t.replace(/^>\s*/, '')
       const tool = q.match(/^الأداة:\s*(.+)$/)
@@ -82,5 +89,8 @@ export function parseStory(src: string, chapters: Chapter[]): Story {
   if (story.missions.length !== chapters.length) throw new Error(`STORY.md: ${story.missions.length} مهمة والفصول ${chapters.length}`)
   if (story.introButtons.length !== 2) throw new Error('STORY.md: البداية بلا زرين')
   if (!story.closing.tool || !story.closing.button) throw new Error('STORY.md: الختام ناقص')
+  const { notes } = story
+  if (!notes.start || !notes.closing || story.missions.some((m) => !notes.missions[m.n - 1]))
+    throw new Error('STORY.md: «ملاحظات بخط اليد» ناقصة (البداية وكل مهمة والختام)')
   return story
 }

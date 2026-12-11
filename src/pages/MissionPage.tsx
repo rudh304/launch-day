@@ -10,8 +10,8 @@ import type { IttoRow } from '../content/types'
 import { items, secHref, secLabel } from '../room/data'
 import { QuizRunner } from '../room/Quiz'
 import type { Item } from '../room/types'
-import { getMission, isBuilt } from '../story/data'
-import { GATE_PASS, GATE_SIZE, gatePassed, isOpen, pickGate, pickRecall } from '../story/gate'
+import { getMission } from '../story/data'
+import { GATE_PASS, GATE_SIZE, MISSIONS, gatePassed, isOpen, pickGate, pickRecall } from '../story/gate'
 import { passMission, setStudy, useStory } from '../story/store'
 import type { Mission, Segment, ToolRef } from '../story/types'
 import { IttoBar } from './ChapterPage'
@@ -55,12 +55,6 @@ export function MissionPage() {
             أبغى أذاكر بس
           </button>
         </div>
-      </Blocked>
-    )
-  if (!isBuilt(n))
-    return (
-      <Blocked title={m.heading}>
-        <p>قريبًا.</p>
       </Blocked>
     )
 
@@ -118,7 +112,7 @@ export function MissionPage() {
   )
 }
 
-function Blocked({ title, children }: { title: string; children?: React.ReactNode }) {
+export function Blocked({ title, children }: { title: string; children?: React.ReactNode }) {
   return (
     <>
       <Topbar />
@@ -197,7 +191,7 @@ function Situation({ m, next }: { m: Mission; next: string }) {
 }
 
 // شريط «الأداة: …» كما في STORY.md، وكل قسم مذكور فيه يُفتح هنا
-function ToolStrip({ s }: { s: Segment }) {
+export function ToolStrip({ s }: { s: Pick<Segment, 'tool' | 'refs'> }) {
   const [open, setOpen] = useState<string | null>(null)
   return (
     <div className="tool-strip">
@@ -314,11 +308,11 @@ function GateResult({ m, res, retry }: { m: Mission; res: { q: Item; ok: boolean
       <p className="gate-ok">✓ اعتُمدت المهمة {m.n}.</p>
       <Gantt passed={passed} study={study} prev={before.includes(m.n) ? undefined : before} />
       <div className="actions">
-        <Link to={`/room/issues?ch=${m.ch}`} className="btn-text">
+        <Link to={`/room/chapter/${m.ch}`} className="btn-text">
           قضايا الفصل في غرفة الاجتماعات
         </Link>
-        <button type="button" className="btn" onClick={() => navigate(m.n < 11 ? `/mission/${m.n + 1}` : '/')}>
-          المهمة التالية ←
+        <button type="button" className="btn" onClick={() => navigate(m.n < MISSIONS ? `/mission/${m.n + 1}` : '/launch')}>
+          {m.n < MISSIONS ? 'المهمة التالية ←' : 'يوم الإطلاق ←'}
         </button>
       </div>
     </div>

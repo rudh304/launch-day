@@ -157,6 +157,10 @@ a.gr-label:hover .gr-title {
   font-weight: 600;
   color: var(--close);
 }
+.gantt-now.flip .gantt-now-label {
+  inset-inline-start: auto;
+  inset-inline-end: 4px;
+}
 .gantt-launch {
   display: flex;
   align-items: center;
@@ -304,4 +308,38 @@ a.gr-label:hover .gr-title {
 .map-row.faded > span,
 .tab-areas li.faded {
   opacity: 0.6;
+}
+
+.hand-label {
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.gantt-launch a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  color: inherit;
+}
+
+/* الختام */
+.launch-diamond {
+  margin: 0.5rem 0 0;
+}
+.launch-diamond .diamond {
+  width: 1.4rem;
+  height: 1.4rem;
+  animation: launch-in 0.9s ease both;
+}
+@keyframes launch-in {
+  from {
+    transform: rotate(45deg) scale(0.3);
+    opacity: 0;
+  }
+  to {
+    transform: rotate(45deg) scale(1);
+    opacity: 1;
+  }
 }

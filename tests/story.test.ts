@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { loadChapters, loadRoom, loadStory, readStory } from '../scripts/build-content'
+import { daysLabel } from '../src/story/data'
 import { COUNTDOWN_START, GATE_PASS, GATE_SIZE, currentMission, daysLeft, gatePassed, isOpen, pickGate, pickRecall } from '../src/story/gate'
 
 const chapters = loadChapters()
@@ -29,6 +30,9 @@ describe('نصوص القصة حرفية من STORY.md', () => {
       ...story.closing.lines,
       story.closing.tool,
       story.closing.button,
+      story.notes.start,
+      ...story.notes.missions,
+      story.notes.closing,
     ]
     for (const t of texts) expect(src.includes(t), t).toBe(true)
   })
@@ -91,6 +95,19 @@ describe('العد التنازلي و«أنتِ هنا» والقفل', () => {
     expect(daysLeft([1])).toBe(40)
     expect(daysLeft([1, 2, 3])).toBe(32)
     expect(daysLeft([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11])).toBe(0)
+  })
+
+  it('ملاحظة بخط اليد للبداية ولكل مهمة وللختام', () => {
+    expect(story.notes.start).toBeTruthy()
+    expect(story.notes.missions).toHaveLength(11)
+    expect(story.notes.missions.every(Boolean)).toBe(true)
+    expect(story.notes.closing).toBeTruthy()
+  })
+
+  it('نص العد: «أيام» من 3 إلى 10، و0 يوم الإطلاق', () => {
+    expect(daysLabel(44)).toBe('44 يومًا على فتح الحجز')
+    expect(daysLabel(8)).toBe('8 أيام على فتح الحجز')
+    expect(daysLabel(0)).toBe('0 · يوم الإطلاق')
   })
 
   it('«أنتِ هنا» عند أول مهمة غير معتمدة', () => {

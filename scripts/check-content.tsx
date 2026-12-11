@@ -224,6 +224,9 @@ const storyTexts = [
   ...story.missions.flatMap((m) => m.segments.flatMap((x) => [x.text, x.tool])),
   ...story.closing.lines,
   story.closing.tool,
+  story.notes.start,
+  ...story.notes.missions,
+  story.notes.closing,
 ]
 for (const t of storyTexts) if (!storySrc.includes(t)) err(`القصة: «${t.slice(0, 40)}…» ليس حرفيًا من STORY.md`)
 const storyRefs = story.missions.reduce((a, m) => a + m.segments.reduce((b, x) => b + x.refs.length, 0), 0)

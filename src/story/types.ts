@@ -22,7 +22,15 @@ export interface Mission {
   segments: Segment[]
 }
 
+// «ملاحظات بخط اليد»: سطر للبداية، وسطر لكل مهمة، وسطر للختام
+export interface Notes {
+  start: string
+  missions: string[] // missions[n - 1]
+  closing: string
+}
+
 export interface Story {
+  notes: Notes
   intro: string[]
   introButtons: string[]
   missions: Mission[]

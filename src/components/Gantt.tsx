@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { chapters } from '../content/data'
-import { story, isBuilt, daysLabel } from '../story/data'
+import { story, daysLabel } from '../story/data'
 import { MISSIONS, currentMission, daysLeft, isOpen } from '../story/gate'
 
 function LockIcon() {
@@ -29,7 +29,7 @@ export function Gantt({ passed, study, prev }: { passed: number[]; study: boolea
   return (
     <figure className="gantt" aria-label="مخطط جانت: مهام المشروع حتى يوم الإطلاق">
       <p className="countdown" aria-live="polite">
-        {daysLeft(shown) > 0 ? daysLabel(daysLeft(shown)) : 'يوم الإطلاق'}
+        {daysLabel(daysLeft(shown))}
       </p>
       <div className="gantt-body" style={{ ['--x' as string]: x }}>
         <ol className="gantt-rows">
@@ -49,7 +49,6 @@ export function Gantt({ passed, study, prev }: { passed: number[]; study: boolea
                     <LockIcon />
                   </span>
                 )}
-                {open && !isBuilt(m.n) && <span className="gr-soon">قريبًا</span>}
               </>
             )
             return (
@@ -72,12 +71,21 @@ export function Gantt({ passed, study, prev }: { passed: number[]; study: boolea
             )
           })}
         </ol>
-        <span className="gantt-now" aria-hidden="true">
+        {/* في النصف الثاني من الخط يُقلب الوسم إلى جهته الأخرى حتى لا يخرج عن الشاشة */}
+        <span className={`gantt-now${x > 0.5 ? ' flip' : ''}`} aria-hidden="true">
           <span className="gantt-now-label">أنتِ هنا</span>
         </span>
       </div>
       <p className="gantt-launch">
-        <span className="diamond" aria-hidden="true" /> يوم الإطلاق · إغلاق المشروع
+        {study || passed.length === MISSIONS ? (
+          <Link to="/launch">
+            <span className="diamond" aria-hidden="true" /> يوم الإطلاق · إغلاق المشروع
+          </Link>
+        ) : (
+          <>
+            <span className="diamond" aria-hidden="true" /> يوم الإطلاق · إغلاق المشروع
+          </>
+        )}
       </p>
     </figure>
   )

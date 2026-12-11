@@ -4,6 +4,8 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { Home } from './pages/Home'
 import { StoryHome } from './pages/StoryHome'
 import { MissionPage } from './pages/MissionPage'
+import { LaunchPage } from './pages/LaunchPage'
+import { ChapterQuiz } from './pages/room/ChapterQuiz'
 import { ChapterPage } from './pages/ChapterPage'
 import { MapPage } from './pages/MapPage'
 import { RoomHub } from './pages/room/RoomHub'
@@ -29,6 +31,8 @@ createRoot(document.getElementById('root')!).render(
         <Route path="/file" element={<Home />} />
         <Route path="/mission/:n" element={<MissionPage />} />
         <Route path="/mission/:n/:step" element={<MissionPage />} />
+        <Route path="/launch" element={<LaunchPage />} />
+        <Route path="/room/chapter/:ch" element={<ChapterQuiz />} />
         <Route path="/ch/:ch" element={<ChapterPage />} />
         <Route path="/map" element={<MapPage />} />
         <Route path="/room" element={<RoomHub />} />

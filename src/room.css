@@ -146,6 +146,17 @@
   border-bottom: 1px solid var(--line);
   font-size: 0.9rem;
 }
+a.pl-name {
+  color: var(--text);
+  text-decoration: none;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+a.pl-name:hover {
+  text-decoration: underline;
+}
 .pl-n {
   font-weight: 600;
   color: var(--muted);

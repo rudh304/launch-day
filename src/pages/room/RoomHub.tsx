@@ -84,9 +84,9 @@ export function RoomHub() {
             const ok = done.filter((q) => results[q.id].ok).length
             return (
               <li key={c.n}>
-                <span className="pl-name">
+                <Link to={`/room/chapter/${c.n}`} className="pl-name">
                   <span className="pl-n">{c.n}</span> {c.title}
-                </span>
+                </Link>
                 <span className="pl-bar" aria-hidden="true">
                   <span style={{ width: `${(done.length / qs.length) * 100}%` }} />
                 </span>

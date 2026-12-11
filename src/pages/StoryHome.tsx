@@ -37,6 +37,7 @@ export function StoryHome() {
         {!started ? (
           <section className="opening" aria-label="البداية">
             <p className="badge project-badge">مثال المشروع</p>
+            <p className="hand-note">{story.notes.start}</p>
             {story.intro.map((l, i) => (
               <p key={i} className="opening-line">
                 <RichText text={l} />
@@ -60,7 +61,8 @@ export function StoryHome() {
           </section>
         ) : (
           <section className="resume" aria-label="المهمة الحالية">
-            <p className="hand-note">{cur ? getMission(cur)!.heading : story.closing.heading}</p>
+            <p className="hand-label">{cur ? getMission(cur)!.heading : story.closing.heading}</p>
+            <p className="hand-note">{cur ? story.notes.missions[cur - 1] : story.notes.closing}</p>
             <div className="actions">
               {!study && (
                 <Link to={cur ? `/mission/${cur}` : '/launch'} className="btn">
