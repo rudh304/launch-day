@@ -6,6 +6,7 @@ import { StoryHome } from './pages/StoryHome'
 import { MissionPage } from './pages/MissionPage'
 import { LaunchPage } from './pages/LaunchPage'
 import { ChapterQuiz } from './pages/room/ChapterQuiz'
+import { LabPage, LabsList } from './pages/room/LabsPages'
 import { ChapterPage } from './pages/ChapterPage'
 import { MapPage } from './pages/MapPage'
 import { RoomHub } from './pages/room/RoomHub'
@@ -21,6 +22,7 @@ import { RouteFocus } from './components/RouteFocus'
 import './styles.css'
 import './room.css'
 import './story.css'
+import './labs.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -33,6 +35,8 @@ createRoot(document.getElementById('root')!).render(
         <Route path="/mission/:n/:step" element={<MissionPage />} />
         <Route path="/launch" element={<LaunchPage />} />
         <Route path="/room/chapter/:ch" element={<ChapterQuiz />} />
+        <Route path="/room/labs" element={<LabsList />} />
+        <Route path="/room/labs/:id" element={<LabPage />} />
         <Route path="/ch/:ch" element={<ChapterPage />} />
         <Route path="/map" element={<MapPage />} />
         <Route path="/room" element={<RoomHub />} />

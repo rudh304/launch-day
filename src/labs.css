@@ -1,0 +1,332 @@
+/* المعامل: تفاعل يُفهِم، لا زينة. بلا صناديق، والأزرار وحدها لها شكل زر */
+
+.lab {
+  margin: 1.5rem 0 2.5rem;
+  padding-top: 1rem;
+  border-top: 2px solid var(--close);
+}
+.lab + .lab {
+  margin-top: 2rem;
+}
+.lab-h {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+  color: var(--close);
+}
+.lab-sub {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 1.75rem 0 0.25rem;
+}
+.lab-task {
+  font-weight: 600;
+  margin: 0.75rem 0 0.4rem;
+}
+.lab-quote {
+  color: var(--muted);
+  margin: 0.25rem 0;
+}
+.lab-quote[dir='ltr'] {
+  text-align: left;
+}
+.lab-big {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0.5rem 0;
+}
+.lab-big.is-bad {
+  color: var(--bad);
+}
+.lab-out {
+  min-height: 5rem;
+}
+.lab-verdict {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  font-weight: 600;
+  margin: 0.5rem 0;
+}
+.lab-verdict.is-ok {
+  color: var(--ok);
+}
+.lab-verdict.is-bad {
+  color: var(--bad);
+}
+.lab-footer {
+  margin: 1.25rem 0 0;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.92rem;
+}
+.lab-footer-label {
+  color: var(--muted);
+}
+.lab-footer a {
+  font-weight: 600;
+  display: inline-block;
+  padding: 0.6rem 0;
+}
+
+/* المنزلق */
+.slider {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0.5rem 0;
+}
+.slider-name {
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+.slider input[type='range'] {
+  width: 100%;
+  min-height: 44px;
+  accent-color: var(--close);
+}
+.slider-ends {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.lab-rows {
+  margin: 0.5rem 0;
+  border-top: 1px solid var(--line);
+}
+.lab-rows div {
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.lab-rows dt {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+.lab-rows dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* السلال والأهداف (سحب أو نقر) */
+.pick[aria-pressed='true'] {
+  border-style: solid;
+  background: var(--text);
+  color: var(--on-btn);
+}
+.pick[draggable='true'] {
+  cursor: grab;
+}
+.bins {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin: 0.5rem 0;
+}
+.bin {
+  min-height: 7rem;
+  padding: 0.5rem;
+  border: 1px dashed var(--muted);
+  border-radius: 10px;
+  cursor: pointer;
+}
+.bin-h {
+  margin: 0 0 0.25rem;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+.bin ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.88rem;
+}
+.bin li {
+  display: flex;
+  gap: 0.3rem;
+  align-items: center;
+  margin: 0.2rem 0;
+}
+
+.group-targets {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.3rem;
+  margin: 0.5rem 0;
+}
+.group-target {
+  font: inherit;
+  font-size: 0.68rem;
+  overflow-wrap: normal;
+  line-height: 1.35;
+  min-height: 64px;
+  padding: 0.3rem 0.15rem;
+  border: 1px dashed var(--g);
+  border-radius: 10px;
+  background: none;
+  color: var(--g);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  font-weight: 600;
+}
+.group-target .g-dot {
+  margin: 0;
+}
+.map-counter {
+  font-size: 1.15rem;
+}
+.lab-placed summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  color: var(--muted);
+}
+.placed-col {
+  font-size: 0.85rem;
+  color: var(--g);
+  margin: 0.2rem 0;
+}
+
+.lab-choices {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.lab-choices li {
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.lab-choices p {
+  margin: 0.2rem 0;
+}
+
+/* WBS */
+.branch-target {
+  font: inherit;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 0.2rem 0.8rem;
+  border: 1px dashed var(--muted);
+  border-radius: 10px;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+}
+
+/* المسار الحرج */
+.lab-acts {
+  font-size: 0.85rem;
+}
+.lab-acts th,
+.lab-acts td:first-child,
+.lab-acts td:last-child {
+  white-space: nowrap;
+}
+.paths-lab {
+  list-style: none;
+  margin: 0.75rem 0;
+  padding: 0;
+}
+.path-btn {
+  font: inherit;
+  width: 100%;
+  min-height: 52px;
+  padding: 0.5rem 0.25rem;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  color: var(--text);
+  text-align: start;
+  cursor: pointer;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+.path-nodes {
+  font-weight: 600;
+}
+.paths-lab li.is-crit .path-btn {
+  color: var(--close);
+  box-shadow: inset 3px 0 0 var(--close);
+}
+
+/* القيمة المكتسبة */
+.evm-out {
+  margin: 0.75rem 0;
+  border-top: 1px solid var(--line);
+}
+.evm-out div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.evm-out dt {
+  font-weight: 600;
+}
+.evm-out dd {
+  margin: 0;
+}
+
+/* مكونات الميزانية: مكعبات تُرصّ من الأسفل للأعلى */
+.budget-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  margin: 1rem 0;
+  direction: ltr;
+}
+.budget-stack .cube {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--text);
+  border-radius: 4px;
+  font-size: 0.88rem;
+  text-align: center;
+}
+.budget-stack .cube:last-of-type {
+  background: var(--text);
+  color: var(--on-btn);
+}
+.budget-stack figcaption {
+  text-align: center;
+  font-size: 0.8rem;
+}
+
+/* RACI */
+.raci-lab td.raci-hole {
+  font-weight: 600;
+  color: var(--close);
+  box-shadow: inset 0 0 0 2px var(--close);
+}
+.raci-lab .is-ok {
+  color: var(--ok);
+}
+.raci-lab .is-bad {
+  color: var(--bad);
+}
+
+/* سجل المخاطر */
+.risk-cards {
+  margin: 0;
+  padding-inline-start: 1.25rem;
+}
+.risk-cards li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.risk-cards p {
+  margin: 0.2rem 0;
+}
+.risk-side {
+  color: var(--muted);
+  font-size: 0.8rem;
+}

@@ -15,15 +15,18 @@ import { GATE_PASS, GATE_SIZE, MISSIONS, gatePassed, isOpen, pickGate, pickRecal
 import { passMission, setStudy, useStory } from '../story/store'
 import type { Mission, Segment, ToolRef } from '../story/types'
 import { IttoBar } from './ChapterPage'
+import { LabFrame, labsFor } from '../labs/registry'
 
-// ترتيب المهمة في DESIGN.md (المعمل يأتي في المرحلة 4)
-const STEPS = [
+// ترتيب المهمة في DESIGN.md: المعمل بين ملف المشروع والاعتماد الرسمي، إن وُجد للفصل
+const ALL_STEPS = [
   { key: 'before', label: 'قبل أن تقرئي' },
   { key: 'story', label: 'الموقف' },
   { key: 'file', label: 'ملف المشروع' },
+  { key: 'lab', label: 'المعمل' },
   { key: 'gate', label: 'الاعتماد الرسمي' },
 ] as const
-type Step = (typeof STEPS)[number]['key']
+type Step = (typeof ALL_STEPS)[number]['key']
+const stepsFor = (ch: number) => ALL_STEPS.filter((s) => s.key !== 'lab' || labsFor(ch).length > 0)
 
 const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 
@@ -32,6 +35,7 @@ export function MissionPage() {
   const n = Number(nParam)
   const m = getMission(n)
   const { passed, study } = useStory()
+  const STEPS = stepsFor(m?.ch ?? 0)
   const step: Step = STEPS.some((s) => s.key === stepParam) ? (stepParam as Step) : 'before'
   const [hide, setHide] = useState<IttoRow | null>(null)
 
@@ -100,8 +104,20 @@ export function MissionPage() {
               <ChapterView chapter={chapter} />
             </IttoHide.Provider>
             <div className="actions step-next">
-              <Link to={`/mission/${n}/gate`} className="btn">
+              <Link to={`/mission/${n}/${next.key}`} className="btn">
                 {next.label} ←
+              </Link>
+            </div>
+          </>
+        )}
+        {step === 'lab' && (
+          <>
+            {labsFor(m.ch).map((lab) => (
+              <LabFrame key={lab.id} lab={lab} />
+            ))}
+            <div className="actions step-next">
+              <Link to={`/mission/${n}/gate`} className="btn">
+                الاعتماد الرسمي ←
               </Link>
             </div>
           </>
