@@ -23,11 +23,11 @@ export function Topbar({ children }: { children?: ReactNode }) {
         تخطّي إلى المحتوى
       </a>
       <div className="topbar-in">
-        <Link to="/" className="topbar-brand" aria-label="يوم الإطلاق · الفهرس">
+        <Link to="/" className="topbar-brand" aria-label="يوم الإطلاق · الرئيسية">
           <span className="diamond" aria-hidden="true" />
         </Link>
         <nav className="topnav" aria-label="الأقسام الرئيسية">
-          <NavLink to="/" end className={() => (pathname === '/' || pathname.startsWith('/ch') ? 'active' : '')}>
+          <NavLink to="/file" className={() => (pathname.startsWith('/file') || pathname.startsWith('/ch') ? 'active' : '')}>
             ملف المشروع
           </NavLink>
           <NavLink to="/map">جدول (1-1)</NavLink>

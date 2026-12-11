@@ -4,6 +4,7 @@ import { map } from '../content/data'
 import type { MapArea, MapProcess } from '../content/map'
 import { GroupKey } from './Home'
 import { Topbar } from '../components/Topbar'
+import { useStory } from '../story/store'
 
 // data-c يُعدّ في الشبكة فقط (التبويبات نسخة ثانية للجوال)
 function Proc({ p, dim, counted }: { p: MapProcess; dim: boolean; counted?: boolean }) {
@@ -47,6 +48,9 @@ const shortLabel = (label: string) => label.replace(/\s+[A-Za-z].*$/, '')
 // جدول (1-1) من القسم 3.5: شبكة على الشاشة العريضة، وتبويبات للمجموعات على الجوال
 export function MapView() {
   const [tab, setTab] = useState(0)
+  const { passed, study } = useStory()
+  // في وضع القصة: مجال فصل لم يُعتمد بعد باهت، وفي «أبغى أذاكر بس» كامل
+  const faded = (a: MapArea) => a.hasChapter && !study && !passed.includes(a.num)
   const total = map.groups.reduce((n, _, i) => n + count(i), 0)
 
   return (
@@ -64,7 +68,7 @@ export function MapView() {
           ))}
         </div>
         {map.areas.map((a) => (
-          <div role="row" key={a.num} className={`map-row${a.hasChapter ? '' : ' dim'}`} data-c="area">
+          <div role="row" key={a.num} className={`map-row${a.hasChapter ? '' : ' dim'}${faded(a) ? ' faded' : ''}`} data-c="area">
             <span role="rowheader" className="map-area">
               <AreaName a={a} />
             </span>
@@ -130,7 +134,7 @@ export function MapView() {
             </p>
             <ul className="tab-areas">
               {map.areas.map((a) => (
-                <li key={a.num} className={a.hasChapter ? undefined : 'dim'}>
+                <li key={a.num} className={a.hasChapter ? (faded(a) ? 'faded' : undefined) : 'dim'}>
                   <p className="map-area">
                     <AreaName a={a} />
                   </p>

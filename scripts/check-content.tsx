@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { StaticRouter } from 'react-router-dom/server'
-import { CHAPTERS, checkFormulas, loadChapters, loadRoom, readChapter, root } from './build-content'
+import { CHAPTERS, checkFormulas, loadChapters, loadRoom, loadStory, readChapter, readStory, root } from './build-content'
 import { FORMULAS } from '../src/room/formulas'
 import { isSeparatorRow, sectionForPage, splitRow } from '../src/content/parse'
 import { buildMap } from '../src/content/map'
@@ -216,6 +216,17 @@ const mapSrc = checkMap(chapters)
 const mapSite = await renderMap(mapSrc)
 const cov = checkCoverage(chapters)
 checkFormulas(chapters).forEach(err)
+// القصة: نصوصها حرفية من STORY.md، وكل «الأداة» على قسم موجود (loadStory يفشل إن لم يجده)
+const story = loadStory(chapters)
+const storySrc = readStory()
+const storyTexts = [
+  ...story.intro,
+  ...story.missions.flatMap((m) => m.segments.flatMap((x) => [x.text, x.tool])),
+  ...story.closing.lines,
+  story.closing.tool,
+]
+for (const t of storyTexts) if (!storySrc.includes(t)) err(`القصة: «${t.slice(0, 40)}…» ليس حرفيًا من STORY.md`)
+const storyRefs = story.missions.reduce((a, m) => a + m.segments.reduce((b, x) => b + x.refs.length, 0), 0)
 const room = loadRoom(chapters)
 const ittoCards = room.cards.filter((c) => c.kind === 'itto').length
 if (ittoCards !== total.src[KEYS.indexOf('itto')]) err(`بطاقات OPA: ${ittoCards} من ITTO، والمتوقع ${total.src[KEYS.indexOf('itto')]}`)
@@ -229,6 +240,7 @@ console.log(
   `\nجدول (1-1): ${mapSrc.rows} / ${mapSite.areas} مجالات · ${mapSrc.total} / ${mapSite.procs} عملية (${mapSrc.perCol.join(' · ')})`,
 )
 console.log(`غرفة الاجتماعات: ${room.cards.length} بطاقة OPA (${ittoCards} ITTO) · ${FORMULAS.length} معادلة نصها حرفي من content/`)
+console.log(`القصة: ${story.missions.length} مهمة · ${story.missions.reduce((a, m) => a + m.segments.length, 0)} مقطعًا · ${storyRefs} قسمًا في «الأداة» كلها موجودة`)
 console.log(`الأسئلة: ${q.questions} سؤالًا، ${q.refs} مرجع صفحة (مع أجزاء القضايا)`)
 console.log(`COVERAGE.md: ${cov} صفحة`)
 

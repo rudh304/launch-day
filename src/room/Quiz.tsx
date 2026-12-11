@@ -246,11 +246,15 @@ export function QuizRunner({
   onRestart,
   showStory = true,
   doneExtra,
+  record = true,
+  summary,
 }: {
   items: Item[]
   onRestart?: () => void
   showStory?: boolean
   doneExtra?: ReactNode
+  record?: boolean // false: لا تُحفظ النتيجة ولا تدخل سجل القضايا («قبل أن تقرئي»)
+  summary?: (results: { q: Item; ok: boolean }[]) => ReactNode // يحل محل الملخص (الاعتماد الرسمي)
 }) {
   // الخلط مرة واحدة لكل جولة
   const shown = useMemo(
@@ -263,6 +267,7 @@ export function QuizRunner({
   if (!items.length) return <p className="muted">لا توجد أسئلة هنا.</p>
 
   if (idx >= items.length) {
+    if (summary) return <>{summary(items.map((q, i) => ({ q, ok: !!answers[i]?.ok })))}</>
     const score = answers.filter((a) => a.ok).length
     const wrong = items.filter((_, i) => !answers[i]?.ok)
     return (
@@ -270,7 +275,9 @@ export function QuizRunner({
         <p className="score">
           {score} من {items.length}
         </p>
-        {wrong.length > 0 ? (
+        {wrong.length > 0 && !record ? (
+          <p className="muted">راجعيها في الموقف وملف المشروع.</p>
+        ) : wrong.length > 0 ? (
           <>
             <p className="fb-label">دخلت «سجل القضايا»، راجعيها:</p>
             <ul className="plain-ul">
@@ -303,7 +310,7 @@ export function QuizRunner({
   const current = answers[idx]
   const onAnswer = (r: Response) => {
     const ok = grade(q, r)
-    recordAnswer(q.id, ok)
+    if (record) recordAnswer(q.id, ok)
     const next = [...answers]
     next[idx] = { r, ok }
     setAnswers(next)

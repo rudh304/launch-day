@@ -14,7 +14,7 @@ export function SectionQuiz() {
   if (!s)
     return (
       <RoomPage title="قسم غير موجود">
-        <Link to="/">ملف المشروع</Link>
+        <Link to="/file">ملف المشروع</Link>
       </RoomPage>
     )
   const items = sectionItems(n, s)

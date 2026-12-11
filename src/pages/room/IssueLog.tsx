@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { Inline } from '../../components/Inline'
 import { byId, secHref, secLabel } from '../../room/data'
 import { BOX_DAYS, dayNumber, dueIds, shuffle, STREAK_TO_LEAVE } from '../../room/engine'
@@ -20,8 +20,11 @@ export function IssueLog() {
   const [round, setRound] = useState<Item[] | null>(null)
   const [n, setN] = useState(0)
 
-  const ids = Object.keys(deck).filter((id) => byId.has(id))
-  const due = dueIds(deck, today).filter((id) => byId.has(id))
+  const [params] = useSearchParams()
+  const ch = Number(params.get('ch')) || null // «قضايا الفصل» بعد الاعتماد الرسمي
+  const inScope = (id: string) => byId.has(id) && (ch === null || byId.get(id)!.ch === ch)
+  const ids = Object.keys(deck).filter(inScope)
+  const due = dueIds(deck, today).filter(inScope)
   const start = () => {
     setRound(shuffle(due.flatMap((id) => byId.get(id) ?? [])))
     setN(n + 1)
@@ -32,6 +35,14 @@ export function IssueLog() {
       title="سجل القضايا Issue Log"
       lead={`كل سؤال تخطئين فيه يدخل الصندوق 1. الصناديق 1 و2 و3 تُستحق بعد ${BOX_DAYS.join(' و')} أيام، و${STREAK_TO_LEAVE} إجابات صحيحة متتالية تُغلق القضية.`}
     >
+      {ch !== null && (
+        <p className="chips">
+          <span className="chip-link">قضايا الفصل {ch}</span>
+          <Link to="/room/issues" className="btn-text">
+            كل الفصول
+          </Link>
+        </p>
+      )}
       {round ? (
         <QuizRunner
           key={n}
@@ -43,7 +54,7 @@ export function IssueLog() {
           }
         />
       ) : ids.length === 0 ? (
-        <p>السجل فاضي الآن. أي سؤال تخطئين فيه في أي تدريب يدخل هنا تلقائيًا.</p>
+        <p>{ch !== null ? `لا قضايا مفتوحة من الفصل ${ch}. ` : 'السجل فاضي الآن. '}أي سؤال تخطئين فيه في أي تدريب يدخل هنا تلقائيًا.</p>
       ) : (
         <>
           <dl className="boxes">

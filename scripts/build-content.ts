@@ -6,6 +6,7 @@ import { parseChapter, resolveLinks } from '../src/content/parse'
 import { buildMap } from '../src/content/map'
 import { buildCards, collectTraps, prepareQuestions } from '../src/room/prepare'
 import { FORMULAS, literals } from '../src/room/formulas'
+import { parseStory } from '../src/story/prepare'
 import type { Chapter } from '../src/content/types'
 
 export const root = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -24,6 +25,9 @@ export const loadQuestions = () => JSON.parse(readFileSync(join(root, 'content',
 export function loadRoom(chapters = loadChapters()) {
   return { ...prepareQuestions(loadQuestions(), chapters), traps: collectTraps(chapters), cards: buildCards(chapters) }
 }
+
+export const readStory = () => readFileSync(join(root, 'STORY.md'), 'utf8')
+export const loadStory = (chapters = loadChapters()) => parseStory(readStory(), chapters)
 
 // كل معادلة واسمها ومدخلاتها نصوص حرفية من فصلها، وقسمها موجود
 export function checkFormulas(chapters: Chapter[]): string[] {
@@ -47,6 +51,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     writeFileSync(join(root, 'src', 'data', 'chapters.json'), JSON.stringify(chapters))
     writeFileSync(join(root, 'src', 'data', 'map.json'), JSON.stringify(map))
     writeFileSync(join(root, 'src', 'data', 'room.json'), JSON.stringify(room))
+    const story = loadStory(chapters)
+    writeFileSync(join(root, 'src', 'data', 'story.json'), JSON.stringify(story))
     const secs = chapters.reduce((a, c) => a + c.sections.length, 0)
     console.log(`content: ${chapters.length} فصلًا · ${secs} قسمًا · جدول (1-1) ${map.areas.length} مجالات ← src/data/`)
     console.log(

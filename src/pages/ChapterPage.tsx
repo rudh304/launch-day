@@ -14,6 +14,21 @@ const HIDE: [IttoRow, string][] = [
   ['tt', 'أخفي الأدوات'],
 ]
 
+// شريط «أخفي المخرجات» الثابت تحت الشريط العلوي (صفحة الفصل وخطوة ملف المشروع في المهمة)
+export function IttoBar({ hide, setHide }: { hide: IttoRow | null; setHide: (r: IttoRow | null) => void }) {
+  return (
+    <div className="itto-bar" role="group" aria-label="اختبري نفسك في بطاقات ITTO">
+      <div className="itto-bar-in">
+        {HIDE.map(([k, label]) => (
+          <button key={k} type="button" className="chip" aria-pressed={hide === k} onClick={() => setHide(hide === k ? null : k)}>
+            {hide === k ? 'أظهري الكل' : label}
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 export function ChapterPage() {
   const { ch } = useParams()
   const chapter = getChapter(Number(ch))
@@ -40,7 +55,7 @@ export function ChapterPage() {
         <Topbar />
         <main className="page" id="main">
           <p>لا يوجد فصل بهذا الرقم.</p>
-          <Link to="/">ارجعي للفهرس</Link>
+          <Link to="/file">ارجعي للفهرس</Link>
         </main>
       </>
     )
@@ -53,17 +68,7 @@ export function ChapterPage() {
       <Topbar>
         <span className="topbar-title">الفصل {chapter.n}</span>
       </Topbar>
-      {hasItto(chapter) && (
-        <div className="itto-bar" role="group" aria-label="اختبري نفسك في بطاقات ITTO">
-          <div className="itto-bar-in">
-            {HIDE.map(([k, label]) => (
-              <button key={k} type="button" className="chip" aria-pressed={hide === k} onClick={() => setHide(hide === k ? null : k)}>
-                {hide === k ? 'أظهري الكل' : label}
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
+      {hasItto(chapter) && <IttoBar hide={hide} setHide={setHide} />}
       <main className="page reading" id="main">
         <IttoHide.Provider value={hide}>
           <ChapterView chapter={chapter} />

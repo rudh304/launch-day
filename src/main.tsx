@@ -2,6 +2,8 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { Home } from './pages/Home'
+import { StoryHome } from './pages/StoryHome'
+import { MissionPage } from './pages/MissionPage'
 import { ChapterPage } from './pages/ChapterPage'
 import { MapPage } from './pages/MapPage'
 import { RoomHub } from './pages/room/RoomHub'
@@ -16,13 +18,17 @@ import { SectionQuiz } from './pages/room/SectionQuiz'
 import { RouteFocus } from './components/RouteFocus'
 import './styles.css'
 import './room.css'
+import './story.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
       <RouteFocus />
       <Routes>
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={<StoryHome />} />
+        <Route path="/file" element={<Home />} />
+        <Route path="/mission/:n" element={<MissionPage />} />
+        <Route path="/mission/:n/:step" element={<MissionPage />} />
         <Route path="/ch/:ch" element={<ChapterPage />} />
         <Route path="/map" element={<MapPage />} />
         <Route path="/room" element={<RoomHub />} />

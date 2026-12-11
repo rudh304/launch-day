@@ -1,0 +1,307 @@
+/* القصة: مخطط جانت والمهمة. أشرطة جانت والمعين هي الأشكال الوحيدة الملونة */
+
+.home-head h1 {
+  font-size: 2.2rem;
+}
+
+/* البداية */
+.opening {
+  margin: 1rem 0 1.5rem;
+}
+.opening-line {
+  font-size: 1.08rem;
+  margin: 0.35rem 0;
+}
+
+/* ملاحظة بخط اليد تتغير حسب المهمة الحالية */
+.hand-note {
+  font-family: 'Playpen Sans Arabic', 'Alexandria', sans-serif;
+  font-size: 1.2rem;
+  color: var(--close);
+  margin: 0.5rem 0;
+  transform: rotate(-1deg);
+}
+.study-on {
+  color: var(--exec);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* ---------- مخطط جانت ---------- */
+.gantt {
+  margin: 1.5rem 0 1rem;
+  --label: 46%;
+}
+@media (min-width: 640px) {
+  .gantt {
+    --label: 38%;
+  }
+}
+.countdown {
+  font-weight: 600;
+  font-size: 1.05rem;
+  margin: 0 0 0.75rem;
+}
+.gantt-body {
+  position: relative;
+}
+.gantt-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.gantt-row {
+  display: grid;
+  grid-template-columns: var(--label) 1fr;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+.gr-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 52px;
+  padding: 0.3rem 0;
+  padding-inline-end: 0.5rem;
+  color: var(--text);
+  text-decoration: none;
+}
+a.gr-label:hover .gr-title {
+  text-decoration: underline;
+}
+.gr-n {
+  flex: none;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: 1px solid var(--text);
+}
+.gantt-row.done .gr-n {
+  background: var(--text);
+  color: var(--on-btn);
+}
+.gr-names {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.45;
+}
+.gr-title {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.gr-key {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+.gantt-row.locked .gr-label {
+  color: var(--muted);
+}
+.gantt-row.locked .gr-n {
+  border-color: var(--muted);
+}
+.gr-lock,
+.gr-soon {
+  margin-inline-start: auto;
+  color: var(--muted);
+  font-size: 0.7rem;
+  flex: none;
+}
+.gr-track {
+  position: relative;
+  height: 52px;
+  border-inline-start: 1px solid var(--line);
+}
+.gr-bar {
+  position: absolute;
+  top: 50%;
+  height: 14px;
+  margin-top: -7px;
+  border-radius: 3px;
+  background: rgb(58 44 30 / 0.15);
+  overflow: hidden;
+}
+.gr-fill {
+  display: block;
+  height: 100%;
+  background: var(--text);
+  transition: width 0.8s ease;
+}
+.gantt-row.now .gr-bar {
+  box-shadow: 0 0 0 1px var(--close);
+}
+
+/* «أنتِ هنا»: خط رأسي عنابي يتحرك إلى أول مهمة غير مكتملة */
+.gantt-now {
+  position: absolute;
+  top: -1.4rem;
+  bottom: 0;
+  inset-inline-start: calc(var(--label) + (100% - var(--label)) * var(--x));
+  width: 2px;
+  margin-inline-start: -1px;
+  background: var(--close);
+  transition: inset-inline-start 0.8s ease;
+  pointer-events: none;
+}
+.gantt-now-label {
+  position: absolute;
+  top: 0;
+  inset-inline-start: 4px;
+  white-space: nowrap;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--close);
+}
+.gantt-launch {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.4rem;
+  color: var(--close);
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin: 0.6rem 0 0;
+}
+.gantt-launch .diamond {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+/* ---------- المهمة ---------- */
+.mission-head h1 {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin: 0.1rem 0;
+  line-height: 1.4;
+}
+.mission-head .muted {
+  margin: 0;
+}
+.mission-done {
+  color: var(--ok);
+}
+.steps {
+  margin: 1rem 0 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+.steps ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.steps a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  min-height: 56px;
+  padding: 0.3rem 0.1rem;
+  text-align: center;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+}
+.step-n {
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.72rem;
+  font-weight: 600;
+  border: 1px solid currentColor;
+}
+.steps li.is-past a {
+  color: var(--text);
+}
+.steps li.is-now a {
+  color: var(--text);
+  font-weight: 600;
+  border-bottom-color: var(--close);
+}
+.steps li.is-now .step-n {
+  background: var(--close);
+  border-color: var(--close);
+  color: var(--on-btn);
+}
+.step-next {
+  margin-top: 2rem;
+}
+
+/* الموقف */
+.segments {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.segment {
+  padding: 0.75rem 0 1rem;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 72px;
+}
+.segment-text {
+  font-size: 1.08rem;
+  line-height: 1.9;
+  margin: 0 0 0.5rem;
+}
+.tool-strip {
+  border-inline-start: 3px solid var(--close);
+  padding-inline-start: 0.75rem;
+}
+.tool-line {
+  margin: 0;
+  font-size: 0.92rem;
+}
+.tool-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.35rem 0;
+}
+.tool-btns .chip {
+  font-size: 0.8rem;
+  padding: 0.2rem 0.8rem;
+}
+.tool-sec {
+  margin-top: 0.75rem;
+}
+
+/* الاعتماد الرسمي */
+.gate-ok {
+  color: var(--ok);
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+.gate-wrong {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.gate-wrong li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.gw-q {
+  margin: 0;
+  font-weight: 600;
+}
+.gw-why {
+  margin: 0.2rem 0;
+  color: var(--muted);
+}
+
+/* جدول (1-1): مجال فصل لم يُعتمد بعد باهت في وضع القصة */
+.map-row.faded > span,
+.tab-areas li.faded {
+  opacity: 0.6;
+}
