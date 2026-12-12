@@ -6,7 +6,7 @@ import { RoomPage } from './RoomHub'
 // المعامل في غرفة الاجتماعات (وكل واحد داخل مهمته أيضًا)
 export function LabsList() {
   return (
-    <RoomPage title="المعامل" lead="تفاعل يُفهِم: مهمة، ثم تصحيح فوري، ثم اسمه في المنهج.">
+    <RoomPage title="المعامل" icon="Flask" lead="تفاعل يُفهِم: مهمة، ثم تصحيح فوري، ثم اسمه في المنهج.">
       <ul className="corners" role="list">
         {LABS.map((l) => (
           <li key={l.id}>
@@ -33,7 +33,7 @@ export function LabPage() {
       </RoomPage>
     )
   return (
-    <RoomPage title={`معمل · ${lab.title}`} lead={`الفصل ${lab.ch}: ${getChapter(lab.ch)!.title}`}>
+    <RoomPage title={`معمل · ${lab.title}`} icon="Flask" lead={`الفصل ${lab.ch}: ${getChapter(lab.ch)!.title}`}>
       <LabFrame lab={lab} heading="h1" />
       <p>
         <Link to={`/mission/${lab.ch}/lab`} className="btn-text">

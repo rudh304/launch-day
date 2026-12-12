@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { chapters } from '../content/data'
 import { story, daysLabel } from '../story/data'
 import { MISSIONS, currentMission, daysLeft, isOpen } from '../story/gate'
+import { MissionIcon } from './Icon'
 
 function LockIcon() {
   return (
@@ -40,6 +41,7 @@ export function Gantt({ passed, study, prev }: { passed: number[]; study: boolea
             const label = (
               <>
                 <span className="gr-n">{m.n}</span>
+                <MissionIcon n={m.n} />
                 <span className="gr-names">
                   <span className="gr-title">{m.title}</span>
                   <span className="gr-key">{ch.title}</span>

@@ -1,0 +1,123 @@
+{
+ "_note": "أيقونات Phosphor (duotone) لمحتوى ملف المشروع: sections[الفصل][رقم القسم] أيقونة بجانب عنوان القسم (##)، وmissions أيقونة لكل مهمة في مخطط جانت والمهمة. للعرض فقط ولا تضيف معلومة.",
+ "sections": {
+  "1": {
+   "1.1": "BookOpenText",
+   "1.2": "Package",
+   "1.3": "Triangle",
+   "1.4": "Stack",
+   "1.5": "Kanban",
+   "1.6": "Buildings",
+   "1.7": "ArrowsLeftRight",
+   "1.8": "UserCircleGear",
+   "1.9": "IdentificationBadge",
+   "1.10": "HandHeart"
+  },
+  "2": {
+   "2.1": "Compass",
+   "2.2": "UsersThree",
+   "2.3": "ChatsCircle",
+   "2.4": "TreeStructure",
+   "2.5": "Rows",
+   "2.6": "GridFour",
+   "2.7": "Scales",
+   "2.8": "GridNine",
+   "2.9": "RocketLaunch",
+   "2.10": "Archive",
+   "2.11": "Globe",
+   "2.12": "GitDiff",
+   "2.13": "UsersFour"
+  },
+  "3": {
+   "3.1": "FlowArrow",
+   "3.2": "SquaresFour",
+   "3.3": "Stack",
+   "3.4": "Graph",
+   "3.5": "Table"
+  },
+  "4": {
+   "4.1": "LinkSimple",
+   "4.2": "Scales",
+   "4.3": "Certificate",
+   "4.4": "ClipboardText",
+   "4.5": "Hammer",
+   "4.6": "Gauge",
+   "4.7": "ChartLineUp",
+   "4.8": "ArrowsClockwise",
+   "4.9": "FlagCheckered"
+  },
+  "5": {
+   "5.1": "BoundingBox",
+   "5.2": "NotePencil",
+   "5.3": "ListChecks",
+   "5.4": "Crosshair",
+   "5.5": "TreeStructure",
+   "5.6": "SealCheck",
+   "5.7": "ShieldCheck"
+  },
+  "6": {
+   "6.1": "Clock",
+   "6.2": "CalendarDots",
+   "6.3": "ListBullets",
+   "6.4": "ArrowsDownUp",
+   "6.5": "UsersThree",
+   "6.6": "Hourglass",
+   "6.7": "ChartBar",
+   "6.8": "Timer"
+  },
+  "7": {
+   "7.1": "Coins",
+   "7.2": "Wallet",
+   "7.3": "Calculator",
+   "7.4": "PiggyBank",
+   "7.5": "TrendUp"
+  },
+  "8": {
+   "8.1": "Medal",
+   "8.2": "Student",
+   "8.3": "Target",
+   "8.4": "CheckCircle",
+   "8.5": "MagnifyingGlass"
+  },
+  "9": {
+   "9.1": "UsersThree",
+   "9.2": "Steps",
+   "9.3": "UserSwitch",
+   "9.4": "Smiley",
+   "9.5": "Trophy",
+   "9.6": "Table",
+   "9.7": "UserPlus",
+   "9.8": "Plant",
+   "9.9": "Handshake"
+  },
+  "10": {
+   "10.1": "ChatCircleText",
+   "10.2": "Broadcast",
+   "10.3": "EnvelopeSimple",
+   "10.4": "ChartPieSlice"
+  },
+  "11": {
+   "11.1": "Warning",
+   "11.2": "Strategy",
+   "11.3": "ListMagnifyingGlass",
+   "11.4": "Thermometer",
+   "11.5": "Calculator",
+   "11.6": "Umbrella",
+   "11.7": "Siren"
+  }
+ },
+ "missions": {
+  "1": "Package",
+  "2": "MapPin",
+  "3": "MapTrifold",
+  "4": "Certificate",
+  "5": "ListChecks",
+  "6": "Hourglass",
+  "7": "Coins",
+  "8": "Medal",
+  "9": "UsersThree",
+  "10": "Broadcast",
+  "11": "Umbrella",
+  "closing": "RocketLaunch"
+ }
+}

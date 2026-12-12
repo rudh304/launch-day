@@ -118,6 +118,9 @@
 .corner:hover .corner-name {
   text-decoration: underline;
 }
+.corner-name .ic {
+  align-self: center;
+}
 .corner-name::after {
   content: '←';
   margin-inline-start: auto;
@@ -711,11 +714,22 @@ a.pl-name:hover {
   .topbar-in {
     gap: 0;
   }
+  .topnav {
+    gap: 0;
+  }
   .topnav a {
-    padding: 0 0.3rem;
+    padding: 0 0.25rem;
     font-size: 0.78rem;
   }
-  .topbar-extra {
+  .topbar-brand {
+    flex: none;
+  }
+  /* «المهمة n» ظاهرة في رأس الصفحة نفسها، ويبقى مؤشر الوضع في سطرين قصيرين */
+  .topbar-title {
     display: none;
+  }
+  .mode-switch {
+    font-size: 0.7rem;
+    max-width: 3.6em;
   }
 }

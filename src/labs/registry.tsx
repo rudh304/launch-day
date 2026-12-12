@@ -1,4 +1,5 @@
 import type { ComponentType } from 'react'
+import { Icon } from '../components/Icon'
 import { BudgetLab, ChangeLab, ChannelsLab, CriticalLab, EvmLab, MapLab, RaciLab, RiskLab, StructuresLab, TriangleLab, WbsLab } from './Labs'
 
 export interface LabDef {
@@ -32,8 +33,9 @@ export function LabFrame({ lab, heading = 'h2' }: { lab: LabDef; heading?: 'h1' 
   return (
     <section className="lab" aria-labelledby={heading !== 'h1' ? `lab-${lab.id}` : undefined}>
       {heading !== 'h1' && (
-        <H id={`lab-${lab.id}`} className="lab-h">
-          معمل · {lab.title}
+        <H id={`lab-${lab.id}`} className="lab-h ic-h">
+          <Icon name="Flask" size={22} />
+          <span>معمل · {lab.title}</span>
         </H>
       )}
       <lab.Component />

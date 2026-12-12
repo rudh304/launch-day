@@ -40,7 +40,7 @@ export function TriangleLab() {
             <p className={`lab-big${on.length === 3 ? ' is-bad' : ''}`}>{verdict}</p>
             {triangleLines(on).map((i) => (
               <p key={i} className="lab-quote">
-                <Inline text={L.triangle.lines[i]} /> <span className="page-chip">(ص40)</span>
+                <Inline text={L.triangle.lines[i]} />
               </p>
             ))}
           </>
@@ -59,7 +59,7 @@ export function StructuresLab() {
   const { head, rows } = L.structures
   return (
     <>
-      <p className="lab-task">حرّكي المنزلق من الإجرائي إلى المشاريعي، وتابعي صفوف جدول ص26:</p>
+      <p className="lab-task">حرّكي المنزلق من الإجرائي إلى المشاريعي، وتابعي صفوف جدول الفروقات بين أنواع الهياكل:</p>
       <label className="slider">
         <span className="slider-name">
           <Inline text={head[k + 1]} />
@@ -234,7 +234,7 @@ export function ChangeLab() {
   const [picks, setPicks] = useState<Record<string, string>>({})
   return (
     <>
-      <p className="lab-task">وصلكِ طلب تغيير. رتبي الخطوات السبع كما في ص59–60:</p>
+      <p className="lab-task">وصلكِ طلب تغيير. رتبي الخطوات السبع كما في القسم 4.8:</p>
       <TapOrder correct={steps} shuffled={shuffled} render={(x) => <Inline text={x} />} />
       <h3 className="lab-sub">Crashing أم Fast Track؟</h3>
       <p className="lab-task">من الخطوة 3: لكل خيار اسمه.</p>
@@ -263,7 +263,7 @@ export function ChangeLab() {
           )
         })}
       </ul>
-      <h3 className="lab-sub">Data ← Information ← Reports (ص58)</h3>
+      <h3 className="lab-sub">Data ← Information ← Reports</h3>
       <p className="lab-task">رتبي مخرجات دورة بيانات الأداء من التنفيذ إلى التقارير:</p>
       <TapOrder correct={L.change.flow} shuffled={flowShuffled} render={(x) => <bdi dir="ltr">{x}</bdi>} />
       <LabFooter terms={L.change.terms} />
@@ -315,7 +315,7 @@ export function WbsLab() {
       </figure>
       {last && <Verdict ok={last.ok}>{last.ok ? `«${last.p}» في فرعها.` : `«${last.p}» ليست من هذا الفرع.`}</Verdict>}
       {pool.length === 0 && <Verdict ok>وصلتِ إلى حزم العمل Work Package: أصغر مستوى في WBS.</Verdict>}
-      <h3 className="lab-sub">مثال السلايد (ص21)</h3>
+      <h3 className="lab-sub">مثال السلايد</h3>
       <Blocks blocks={[L.wbs.slideTree]} />
       <LabFooter terms={L.wbs.terms} />
     </>
@@ -330,7 +330,7 @@ export function CriticalLab() {
   const all = seen.length === paths.length
   return (
     <>
-      <p className="lab-task">شبكة حفر البئر (ص77–78). انقري كل مسار لتُجمع مدته:</p>
+      <p className="lab-task">شبكة حفر البئر. انقري كل مسار لتُجمع مدته:</p>
       <table className="tbl lab-acts">
         <thead>
           <tr>
@@ -375,7 +375,7 @@ export function CriticalLab() {
           الأطول <bdi dir="ltr">{paths[cp.index].join(' – ')}</bdi>: {cp.max} يومًا. هذا المسار الحرج، ولا يمكن إنجاز المشروع بأقل منه.
         </Verdict>
       )}
-      <h3 className="lab-sub">حاسبة PERT (مثال ص74)</h3>
+      <h3 className="lab-sub">حاسبة PERT (مثال السلايد)</h3>
       <FormulaView f={FORMULAS.find((f) => f.id === 'pert')!} />
       <LabFooter terms={L.critical.terms} />
     </>
@@ -391,7 +391,7 @@ export function EvmLab() {
   const n = (s: string) => (s.trim() === '' ? NaN : Number(s))
   return (
     <>
-      <p className="lab-task">تدريب الجدار (ص92):</p>
+      <p className="lab-task">تدريب الجدار:</p>
       <p className="lab-quote" dir="ltr" lang="en">
         <Inline text={L.evm.task.replace(/^\*\*تدريب 1 \(ص92\):\*\*\s*/, '')} />
       </p>
@@ -488,7 +488,7 @@ export function BudgetLab() {
   const [done, setDone] = useState(false)
   return (
     <>
-      <p className="lab-task">ابني الميزانية من الأسفل للأعلى (شكل ص87): انقري المكونات بالترتيب، الأول هو القاعدة.</p>
+      <p className="lab-task">ابني الميزانية من الأسفل للأعلى (شكل Project Budget Components): انقري المكونات بالترتيب، الأول هو القاعدة.</p>
       <TapOrder correct={steps} shuffled={shuffled} label="من الأسفل للأعلى" onDone={setDone} />
       {done && (
         <figure className="budget-stack" aria-label="مكونات الميزانية من الأسفل للأعلى">
@@ -524,7 +524,7 @@ export function RaciLab() {
   }
   return (
     <>
-      <p className="lab-task">جدول ص130 بأسمائه. أي حرف خلف الخانة المخفية؟</p>
+      <p className="lab-task">جدول RACI في السلايد بأسمائه. أي حرف خلف الخانة المخفية؟</p>
       <table className="tbl grid raci-lab" dir="ltr">
         <thead>
           <tr>
@@ -599,7 +599,7 @@ export function ChannelsLab() {
         </bdi>{' '}
         قناة
       </p>
-      <p className="lab-task">مثال ص117:</p>
+      <p className="lab-task">مثال السلايد:</p>
       {L.channels.lines.map((l, i) => (
         <p key={i} className="lab-quote">
           <Inline text={l} />
@@ -623,7 +623,7 @@ export function RiskLab() {
   const ok = cards.filter((c) => picks[c.example] === c.name).length
   return (
     <>
-      <p className="lab-task">ثمانية أمثلة من ص104–105. لكل خطر أو فرصة استراتيجيته:</p>
+      <p className="lab-task">ثمانية أمثلة من السلايدات. لكل خطر أو فرصة استراتيجيته:</p>
       <ol className="risk-cards">
         {cards.map((c) => {
           const pick = picks[c.example]
@@ -663,7 +663,7 @@ export function RiskLab() {
           {ok} من {cards.length}
         </p>
       )}
-      <h3 className="lab-sub">حاسبة EMV (مثال ص103)</h3>
+      <h3 className="lab-sub">حاسبة EMV (مثال السلايد)</h3>
       <FormulaView f={FORMULAS.find((f) => f.id === 'emv')!} />
       <LabFooter terms={L.risk.terms} />
     </>

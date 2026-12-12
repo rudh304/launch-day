@@ -179,7 +179,7 @@ export function MapPage() {
           </p>
           <h1>جدول (1-1)</h1>
           <p className="muted">
-            مجموعات العمليات × المجالات المعرفية، من <Link to={map.sectionHref}>القسم 3.5</Link> ({map.pageLabel}). انقري أي عملية
+            مجموعات العمليات × المجالات المعرفية، من <Link to={map.sectionHref}>القسم 3.5</Link>. انقري أي عملية
             لتفتحي قسمها.
           </p>
           <GroupKey />

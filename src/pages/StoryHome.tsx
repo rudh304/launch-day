@@ -14,6 +14,7 @@ export function StoryHome() {
   const navigate = useNavigate()
   const cur = currentMission(passed)
   const [startLabel, studyLabel] = story.introButtons
+  const [startNote, studyNote] = story.introButtonNotes
   useEffect(() => {
     document.title = 'يوم الإطلاق · مراجعة تفاعلية لمقرر إدارة مشروع نظم المعلومات'
   }, [])
@@ -43,20 +44,31 @@ export function StoryHome() {
                 <RichText text={l} />
               </p>
             ))}
-            <div className="actions">
-              <button
-                type="button"
-                className="btn"
-                onClick={() => {
-                  startProject()
-                  navigate('/mission/1')
-                }}
-              >
-                {startLabel}
-              </button>
-              <button type="button" className="btn-text" onClick={goStudy}>
-                {studyLabel}
-              </button>
+            <div className="choices">
+              <div className="choice">
+                <button
+                  type="button"
+                  className="btn"
+                  aria-describedby="choice-start"
+                  onClick={() => {
+                    startProject()
+                    navigate('/mission/1')
+                  }}
+                >
+                  {startLabel}
+                </button>
+                <p id="choice-start" className="choice-note">
+                  {startNote}
+                </p>
+              </div>
+              <div className="choice">
+                <button type="button" className="btn-text" aria-describedby="choice-study" onClick={goStudy}>
+                  {studyLabel}
+                </button>
+                <p id="choice-study" className="choice-note">
+                  {studyNote}
+                </p>
+              </div>
             </div>
           </section>
         ) : (

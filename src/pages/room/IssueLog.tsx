@@ -33,6 +33,7 @@ export function IssueLog() {
   return (
     <RoomPage
       title="سجل القضايا Issue Log"
+      icon="ArrowCounterClockwise"
       lead={`كل سؤال تخطئين فيه يدخل الصندوق 1. الصناديق 1 و2 و3 تُستحق بعد ${BOX_DAYS.join(' و')} أيام، و${STREAK_TO_LEAVE} إجابات صحيحة متتالية تُغلق القضية.`}
     >
       {ch !== null && (

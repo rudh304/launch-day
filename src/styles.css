@@ -14,6 +14,8 @@
   --ok-bg: #dce0c4;
   --bad: #a0301c;
   --bad-bg: #f0d6c6;
+  --hl: #dcc48a; /* قلم تحديد الغامق */
+  --eq-bg: #e0d2b5; /* خلفية المعادلات */
   --g: var(--text); /* لون مجموعة القسم الحالي */
   --gutter: 16px;
   color-scheme: light;
@@ -62,8 +64,60 @@ a {
   text-underline-offset: 0.25em;
 }
 
+/* الغامق في المحتوى: بلون الحبر، وقلم تحديد خفيف على النصف السفلي من السطر */
 strong {
   font-weight: 600;
+  color: var(--text);
+  background: linear-gradient(transparent 52%, var(--hl) 52%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+/* المصطلح الإنجليزي داخل النص العربي (معزول LTR في Inline) */
+.term {
+  color: var(--muted);
+}
+/* المعادلة بخط أحادي */
+.eq {
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, 'SF Mono', monospace;
+  font-size: 0.92em;
+  color: var(--text);
+  background: var(--eq-bg);
+  border-radius: 4px;
+  padding: 0.05em 0.3em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+strong.f {
+  background: none;
+}
+/* لا تلوين في العناوين والأزرار والروابط المميزة: يبقى لونها كما هو */
+:is(h1, h2, h3, h4, .btn, .btn-text, .chip, .chip-link, .toc, .gr-label, .mode-switch, .en) :is(strong, .term) {
+  color: inherit;
+  background: none;
+}
+/* داخل الغامق المصطلح بلون الحبر: الثانوي على قلم التحديد أقل من 4.5:1 */
+strong .term {
+  color: inherit;
+}
+
+/* أيقونات Phosphor (duotone) بلون الحبر الثانوي، لا تزيح النص */
+.ic {
+  flex: none;
+  color: var(--muted);
+  vertical-align: -0.2em;
+}
+.ic-h,
+.sec-h {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+}
+.ic-h > .ic,
+.sec-h > .ic {
+  margin-top: 0.3em;
+}
+.note-ic {
+  margin-inline-end: 0.3rem;
 }
 
 :focus-visible {
@@ -178,8 +232,50 @@ button.reveal {
 }
 .topbar-extra {
   margin-inline-start: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
 }
-.topbar-title {
+.topbar-in {
+  position: relative;
+}
+/* مؤشر الوضع: الضغط يبدّل بين «الرحلة كاملة» و«مراجعة سريعة» */
+.mode-switch {
+  min-height: 44px;
+  padding: 0 0.15rem;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--muted);
+  cursor: pointer;
+  text-decoration: underline dotted;
+  text-underline-offset: 0.3em;
+  flex: none;
+  min-width: 44px;
+  max-width: 5.2em;
+  text-align: center;
+}
+.mode-switch.mode-review {
+  color: var(--exec);
+}
+.mode-hint {
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  margin: 0;
+  padding: 0.4rem var(--gutter);
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  font-size: 0.85rem;
+}
+.mode-hint:empty {
+  padding: 0;
+  border: 0;
+}.topbar-title {
   color: var(--muted);
   font-size: 0.85rem;
 }
@@ -654,6 +750,9 @@ figcaption {
   color: var(--bad);
   font-weight: 600;
 }
+.trap-h .ic {
+  color: inherit;
+}
 
 /* [مذاكرة] و[نقاش] */
 .aside-note {
@@ -665,8 +764,19 @@ figcaption {
   font-size: 0.6rem;
   vertical-align: middle;
 }
+.aside-note.study {
+  background: var(--ok-bg);
+  border-radius: 4px;
+  padding: 0.4rem 0.75rem;
+}
 .aside-note.study .badge {
   color: var(--exec);
+}
+.aside-note.study .badge::before {
+  content: none;
+}
+.aside-note.study .badge .ic {
+  color: inherit;
 }
 .aside-note.discuss .badge {
   color: var(--init);

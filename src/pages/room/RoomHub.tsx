@@ -6,9 +6,11 @@ import { chapters } from '../../content/data'
 import { allAnswerable } from '../../room/data'
 import { dayNumber, dueIds } from '../../room/engine'
 import { useRoom } from '../../room/store'
+import { Icon } from '../../components/Icon'
+import type { IconName } from '../../data/icons'
 
 // رأس صفحات الغرفة: رابط الغرفة ثم العنوان
-export function RoomPage({ title, lead, children }: { title: string; lead?: ReactNode; children: ReactNode }) {
+export function RoomPage({ title, lead, icon, children }: { title: string; lead?: ReactNode; icon?: IconName; children: ReactNode }) {
   useEffect(() => {
     document.title = `${title} · غرفة الاجتماعات`
   }, [title])
@@ -19,7 +21,10 @@ export function RoomPage({ title, lead, children }: { title: string; lead?: Reac
         <p className="crumb">
           <Link to="/room">غرفة الاجتماعات</Link>
         </p>
-        <h1 className="page-h">{title}</h1>
+        <h1 className={`page-h${icon ? ' ic-h' : ''}`}>
+          {icon && <Icon name={icon} size={22} />}
+          <span>{title}</span>
+        </h1>
         {lead && <p className="muted">{lead}</p>}
         {children}
       </main>
@@ -27,14 +32,14 @@ export function RoomPage({ title, lead, children }: { title: string; lead?: Reac
   )
 }
 
-const CORNERS: { to: string; name: string; line: string }[] = [
+const CORNERS: { to: string; name: string; line: string; icon?: IconName }[] = [
   { to: '/room/mixed', name: 'اختبار مخلوط', line: '10 أو 20 أو 40 سؤالًا من الفصول، مع فلتر الفصول والمستوى' },
   { to: '/room/traps', name: 'لا تخلطين', line: 'المتشابهات التي تختلط، وتحت كل قسم أسئلة صِلي وصح أو خطأ' },
   { to: '/room/cases', name: 'قضايا المشروع', line: 'مواقف من مشروع التطبيق، كل جزء منها من فصل' },
-  { to: '/room/issues', name: 'سجل القضايا Issue Log', line: 'أسئلتكِ الخاطئة حتى تحليها' },
-  { to: '/room/opa', name: 'موجودات العمليات التنظيمية OPA', line: 'بطاقات تُقلب من جداول المقارنة وبطاقات ITTO' },
-  { to: '/room/formulas', name: 'المعادلات', line: 'معادلات المقرر بنصها، وزر «احسبي» لكل واحدة' },
-  { to: '/room/labs', name: 'المعامل', line: 'تجربة بيدكِ: مهمة، ثم تصحيح فوري، ثم اسمها في المنهج' },
+  { to: '/room/issues', name: 'سجل القضايا Issue Log', line: 'أسئلتكِ الخاطئة حتى تحليها', icon: 'ArrowCounterClockwise' },
+  { to: '/room/opa', name: 'موجودات العمليات التنظيمية OPA', line: 'بطاقات تُقلب من جداول المقارنة وبطاقات ITTO', icon: 'Cards' },
+  { to: '/room/formulas', name: 'المعادلات', line: 'معادلات المقرر بنصها، وزر «احسبي» لكل واحدة', icon: 'Calculator' },
+  { to: '/room/labs', name: 'المعامل', line: 'تجربة بيدكِ: مهمة، ثم تصحيح فوري، ثم اسمها في المنهج', icon: 'Flask' },
   { to: '/room/night', name: 'ليلة الاختبار', line: 'الفخاخ، وما بقي في سجل القضايا، والتسلسلات، والمعادلات' },
 ]
 
@@ -55,7 +60,10 @@ export function RoomHub() {
           <p className="brand">
             <span className="diamond" aria-hidden="true" /> war room
           </p>
-          <h1>غرفة الاجتماعات</h1>
+          <h1 className="ic-h">
+            <Icon name="ChatsCircle" size={22} />
+            <span>غرفة الاجتماعات</span>
+          </h1>
           <p className="muted">التدريب كله هنا: أسئلة المقرر ومراجعته.</p>
         </header>
 
@@ -64,6 +72,7 @@ export function RoomHub() {
             <li key={c.to}>
               <Link to={c.to} className="corner">
                 <span className="corner-name">
+                  {c.icon && <Icon name={c.icon} />}
                   <bdi>{c.name}</bdi>
                   {c.to === '/room/issues' && open > 0 && (
                     <span className="corner-count">

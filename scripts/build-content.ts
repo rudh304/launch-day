@@ -10,6 +10,7 @@ import { parseStory } from '../src/story/prepare'
 import { prepareLabs } from '../src/labs/prepare'
 import { parseFooter } from '../src/story/footer'
 import type { Chapter } from '../src/content/types'
+import { existsSync } from 'node:fs'
 
 export const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 export const CHAPTERS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
@@ -45,6 +46,45 @@ export function checkFormulas(chapters: Chapter[]): string[] {
   return errs
 }
 
+// أيقونات الواجهة (DESIGN.md «الأيقونات»)، وأيقونات content/icons.json للأقسام والمهام
+export const UI_ICONS = ['Warning', 'LinkSimple', 'NotePencil', 'Flask', 'ChatsCircle', 'ArrowCounterClockwise', 'Cards', 'Calculator'] as const
+interface IconsFile {
+  sections: Record<string, Record<string, string>>
+  missions: Record<string, string>
+}
+export const loadIcons = () => JSON.parse(readFileSync(join(root, 'content', 'icons.json'), 'utf8')) as IconsFile
+
+// كل اسم موجود في المكتبة، وكل مفتاح في sections له قسم في فصله
+export function checkIcons(chapters: Chapter[], icons = loadIcons()): string[] {
+  const errs: string[] = []
+  for (const [ch, secs] of Object.entries(icons.sections))
+    for (const num of Object.keys(secs)) {
+      const c = chapters.find((x) => String(x.n) === ch)
+      if (!c?.sections.some((s) => s.num === num)) errs.push(`icons.json: القسم ${num} غير موجود في الفصل ${ch}`)
+    }
+  for (const k of Object.keys(icons.missions))
+    if (k !== 'closing' && !(Number(k) >= 1 && Number(k) <= CHAPTERS.length)) errs.push(`icons.json: مهمة غير معروفة «${k}»`)
+  for (const name of iconNames(icons)) if (!existsSync(join(root, 'node_modules/@phosphor-icons/react/dist/csr', `${name}.mjs`))) errs.push(`icons.json: الأيقونة «${name}» غير موجودة في @phosphor-icons/react`)
+  return errs
+}
+
+const iconNames = (icons: IconsFile) =>
+  [...new Set([...Object.values(icons.sections).flatMap((s) => Object.values(s)), ...Object.values(icons.missions), ...UI_ICONS])].sort()
+
+// وحدة مولَّدة تستورد الأيقونات المستعملة فقط (لا المكتبة كلها)
+function iconsModule(icons: IconsFile) {
+  const names = iconNames(icons)
+  const sections = Object.fromEntries(Object.values(icons.sections).flatMap((s) => Object.entries(s)))
+  return `// مولَّد من content/icons.json بـ scripts/build-content.ts، لا تعدّله
+import { ${names.join(', ')} } from '@phosphor-icons/react'
+
+export const ICONS = { ${names.join(', ')} }
+export type IconName = keyof typeof ICONS
+export const SECTION_ICONS: Record<string, IconName> = ${JSON.stringify(sections)}
+export const MISSION_ICONS: Record<string, IconName> = ${JSON.stringify(icons.missions)}
+`
+}
+
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   try {
     const chapters = loadChapters()
@@ -52,6 +92,9 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     const fe = checkFormulas(chapters)
     if (fe.length) throw new Error(fe.join('\n'))
     const room = loadRoom(chapters)
+    const icons = loadIcons()
+    const ie = checkIcons(chapters, icons)
+    if (ie.length) throw new Error(ie.join('\n'))
     mkdirSync(join(root, 'src', 'data'), { recursive: true })
     writeFileSync(join(root, 'src', 'data', 'chapters.json'), JSON.stringify(chapters))
     writeFileSync(join(root, 'src', 'data', 'map.json'), JSON.stringify(map))
@@ -60,6 +103,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     writeFileSync(join(root, 'src', 'data', 'story.json'), JSON.stringify(story))
     writeFileSync(join(root, 'src', 'data', 'labs.json'), JSON.stringify(loadLabs(chapters)))
     writeFileSync(join(root, 'src', 'data', 'footer.json'), JSON.stringify(loadFooter()))
+    writeFileSync(join(root, 'src', 'data', 'icons.ts'), iconsModule(icons))
     const secs = chapters.reduce((a, c) => a + c.sections.length, 0)
     console.log(`content: ${chapters.length} فصلًا · ${secs} قسمًا · جدول (1-1) ${map.areas.length} مجالات ← src/data/`)
     console.log(

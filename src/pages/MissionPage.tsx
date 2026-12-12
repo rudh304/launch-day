@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { Blocks, IttoHide } from '../components/Blocks'
-import { ChapterView, PageChip, hasItto } from '../components/ChapterView'
+import { ChapterView, SecHeading, hasItto } from '../components/ChapterView'
 import { Gantt } from '../components/Gantt'
 import { Inline, RichText } from '../components/Inline'
 import { Topbar } from '../components/Topbar'
@@ -16,6 +16,7 @@ import { passMission, setStudy, useStory } from '../story/store'
 import type { Mission, Segment, ToolRef } from '../story/types'
 import { IttoBar } from './ChapterPage'
 import { LabFrame, labsFor } from '../labs/registry'
+import { MissionIcon } from '../components/Icon'
 
 // ترتيب المهمة في DESIGN.md: المعمل بين ملف المشروع والاعتماد الرسمي، إن وُجد للفصل
 const ALL_STEPS = [
@@ -78,7 +79,10 @@ export function MissionPage() {
             <span className="diamond" aria-hidden="true" /> المهمة {n}
             {passed.includes(n) && <span className="mission-done"> · معتمدة ✓</span>}
           </p>
-          <h1>{m.title}</h1>
+          <h1 className="ic-h">
+            <MissionIcon n={n} size={22} />
+            <span>{m.title}</span>
+          </h1>
           <p className="muted">
             {chapter.kicker}: {chapter.title}
           </p>
@@ -230,9 +234,7 @@ function ToolSection({ r }: { r: ToolRef }) {
   const sec = getChapter(r.ch)!.sections.find((x) => x.id === r.id)!
   return (
     <section className={`tool-sec sec${sec.group ? ` g-${sec.group}` : ''}`} aria-label={`${sec.num} ${sec.title}`}>
-      <h2>
-        <span className="sec-num">{sec.num}</span> <Inline text={sec.title} /> <PageChip s={sec} />
-      </h2>
+      <SecHeading s={sec} />
       <Blocks blocks={sec.blocks} />
       <p className="sec-link">
         <Link to={`/ch/${r.ch}#${r.id}`}>← القسم في ملف المشروع</Link>

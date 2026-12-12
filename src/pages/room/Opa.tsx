@@ -35,7 +35,7 @@ function Back({ card }: { card: ReviewCard }) {
       ))}
       <p className="sec-link">
         <Link to={secHref(card.sec)}>
-          ← <Inline text={secLabel(card.sec)} /> <span className="page-chip">({card.sec.pageLabel})</span>
+          ← <Inline text={secLabel(card.sec)} />
         </Link>
       </p>
     </div>
@@ -65,7 +65,7 @@ export function Opa() {
   }
 
   return (
-    <RoomPage title="موجودات العمليات التنظيمية OPA" lead="بطاقات من جداول المقارنة وبطاقات ITTO في ملف المشروع، بنصها.">
+    <RoomPage title="موجودات العمليات التنظيمية OPA" icon="Cards" lead="بطاقات من جداول المقارنة وبطاقات ITTO في ملف المشروع، بنصها.">
       <div className="chips" role="group" aria-label="نوع البطاقة">
         {(
           [

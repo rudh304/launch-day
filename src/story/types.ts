@@ -33,6 +33,7 @@ export interface Story {
   notes: Notes
   intro: string[]
   introButtons: string[]
+  introButtonNotes: string[] // سطر توضيح تحت كل زر
   missions: Mission[]
   closing: { heading: string; lines: string[]; tool: string; refs: ToolRef[]; button: string }
 }

@@ -7,6 +7,7 @@ import { story } from '../story/data'
 import { MISSIONS } from '../story/gate'
 import { useStory } from '../story/store'
 import { Blocked, ToolStrip } from './MissionPage'
+import { MissionIcon } from '../components/Icon'
 
 // الختام · يوم الإطلاق: نصوص STORY.md حرفيًا، و«الأداة» إغلاق المشروع أو المرحلة (4.9)
 export function LaunchPage() {
@@ -33,7 +34,10 @@ export function LaunchPage() {
           <p className="launch-diamond" aria-hidden="true">
             <span className="diamond" />
           </p>
-          <h1>{c.heading}</h1>
+          <h1 className="ic-h">
+            <MissionIcon n="closing" size={22} />
+            <span>{c.heading}</span>
+          </h1>
         </header>
         <p className="hand-note">{story.notes.closing}</p>
         <section aria-label="الختام">

@@ -23,7 +23,7 @@ const quoted = (s: string) => [...s.matchAll(/«([^»]+)»/g)].map((m) => m[1])
 
 export function parseStory(src: string, chapters: Chapter[]): Story {
   const lines = src.replace(/\r/g, '').split('\n')
-  const story: Story = { notes: { start: '', missions: [], closing: '' }, intro: [], introButtons: [], missions: [], closing: { heading: '', lines: [], tool: '', refs: [], button: '' } }
+  const story: Story = { notes: { start: '', missions: [], closing: '' }, intro: [], introButtons: [], introButtonNotes: [], missions: [], closing: { heading: '', lines: [], tool: '', refs: [], button: '' } }
   let part: 'head' | 'intro' | 'mission' | 'closing' | 'notes' | 'appendix' = 'head'
   let mission: Mission | null = null
 
@@ -53,6 +53,7 @@ export function parseStory(src: string, chapters: Chapter[]): Story {
     if (part === 'intro') {
       if (t.startsWith('> ')) story.intro.push(t.slice(2))
       else if (t.startsWith('أزرار:')) story.introButtons = quoted(t)
+      else if (t.startsWith('توضيح الأزرار:')) story.introButtonNotes = quoted(t)
       else throw new Error(`STORY.md ${at}: سطر غير متوقع في البداية`)
     } else if (part === 'mission') {
       const seg = t.match(/^\d+\.\s+(.+)$/)
@@ -88,6 +89,7 @@ export function parseStory(src: string, chapters: Chapter[]): Story {
   })
   if (story.missions.length !== chapters.length) throw new Error(`STORY.md: ${story.missions.length} مهمة والفصول ${chapters.length}`)
   if (story.introButtons.length !== 2) throw new Error('STORY.md: البداية بلا زرين')
+  if (story.introButtonNotes.length !== 2) throw new Error('STORY.md: البداية بلا سطري توضيح للزرين')
   if (!story.closing.tool || !story.closing.button) throw new Error('STORY.md: الختام ناقص')
   const { notes } = story
   if (!notes.start || !notes.closing || story.missions.some((m) => !notes.missions[m.n - 1]))

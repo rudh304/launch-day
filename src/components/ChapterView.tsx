@@ -4,10 +4,7 @@ import { groupName } from '../content/data'
 import { Blocks } from './Blocks'
 import { Inline } from './Inline'
 import { sectionItems } from '../room/data'
-
-export function PageChip({ s }: { s: { pageLabel: string } }) {
-  return <span className="page-chip">({s.pageLabel})</span>
-}
+import { SectionIcon } from './Icon'
 
 // نقطة اللون واسم المجموعة معًا: اللون لا يحمل المعنى وحده
 export function GroupTag({ s }: { s: Section }) {
@@ -31,7 +28,6 @@ export function SectionToc({ chapter }: { chapter: Chapter }) {
               {s.group && <span className="g-dot" aria-hidden="true" />}
               <Inline text={s.title} />
             </span>
-            <PageChip s={s} />
           </Link>
         </li>
       ))}
@@ -55,13 +51,25 @@ function QuizMe({ ch, s }: { ch: number; s: Section }) {
 export const hasItto = (chapter: Chapter) =>
   chapter.sections.some((s) => s.blocks.some((b) => b.t === 'itto'))
 
+// عنوان القسم وأيقونته: الأيقونة في عمود مستقل فلا تزيح النص عند الالتفاف
+export function SecHeading({ s, id }: { s: Section; id?: string }) {
+  return (
+    <h2 id={id} data-c="h" className="sec-h">
+      <SectionIcon num={s.num} />
+      <span>
+        <span className="sec-num">{s.num}</span> <Inline text={s.title} />
+      </span>
+    </h2>
+  )
+}
+
 // محتوى الفصل كاملًا. يُرسم أيضًا في check:content لعدّ ما يظهر
 export function ChapterView({ chapter }: { chapter: Chapter }) {
   return (
     <article className="chapter">
       <header className="chapter-head">
         <p className="chapter-kicker">
-          {chapter.kicker} <PageChip s={chapter} />
+          {chapter.kicker}
         </p>
         <h1 data-c="h">{chapter.title}</h1>
         {chapter.titleEn && (
@@ -85,9 +93,7 @@ export function ChapterView({ chapter }: { chapter: Chapter }) {
       {chapter.sections.map((s) => (
         <section key={s.id} id={s.id} className={`sec${s.group ? ` g-${s.group}` : ''}`} aria-labelledby={`${s.id}-h`}>
           <QuizMe ch={chapter.n} s={s} />
-          <h2 id={`${s.id}-h`} data-c="h">
-            <span className="sec-num">{s.num}</span> <Inline text={s.title} /> <PageChip s={s} />
-          </h2>
+          <SecHeading id={`${s.id}-h`} s={s} />
           {s.group && (
             <p className="sec-group">
               <GroupTag s={s} />

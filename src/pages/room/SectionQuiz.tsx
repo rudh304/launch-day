@@ -22,7 +22,7 @@ export function SectionQuiz() {
     <RoomPage title={`اختبريني · ${s.num}`}>
       <p className={`sec-of${s.group ? ` g-${s.group}` : ''}`}>
         <Link to={`/ch/${n}#${s.id}`}>
-          <Inline text={s.title} /> <span className="page-chip">({s.pageLabel})</span>
+          <Inline text={s.title} />
         </Link>
       </p>
       <QuizRunner

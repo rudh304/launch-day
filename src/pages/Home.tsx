@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { GROUPS, chapters } from '../content/data'
-import { PageChip, SectionToc } from '../components/ChapterView'
+import { SectionToc } from '../components/ChapterView'
 import { Topbar } from '../components/Topbar'
 
 export function GroupKey() {
@@ -17,7 +17,7 @@ export function GroupKey() {
   )
 }
 
-// ملف المشروع: فهرس الفصول 1–11، وفي كل فصل أقسامه مع (ص)
+// ملف المشروع: فهرس الفصول 1–11، وفي كل فصل أقسامه
 export function Home() {
   useEffect(() => {
     document.title = 'يوم الإطلاق · مراجعة تفاعلية لمقرر إدارة مشروع نظم المعلومات'
@@ -31,7 +31,7 @@ export function Home() {
             <span className="diamond" aria-hidden="true" /> يوم الإطلاق
           </p>
           <h1>ملف المشروع</h1>
-          <p className="muted">محتوى الفصول كاملًا، وكل قسم برقم صفحته في السلايدات.</p>
+          <p className="muted">محتوى الفصول كاملًا، قسمًا قسمًا.</p>
           <p className="muted small">كل عملية بلون مجموعتها:</p>
           <GroupKey />
           <p>
@@ -53,7 +53,6 @@ export function Home() {
                       {c.titleEn}
                     </span>
                   )}
-                  <PageChip s={c} />
                 </span>
               </Link>
               <details className="chapter-sections">

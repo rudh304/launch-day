@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import type { Block, IttoBlock, IttoRow, ListBlock, ListItem, NoteBlock, ParaBlock, TreeLineBlock } from '../content/types'
 import { Inline, RichText, isLatin } from './Inline'
 import { Table } from './Table'
+import { Icon } from './Icon'
 
 // أي صف من بطاقات ITTO مطموس في الفصل كله (زر «أخفي المخرجات»)
 export const IttoHide = createContext<IttoRow | null>(null)
@@ -343,7 +344,7 @@ export function TrapText({ text, children }: { text: string; children?: ReactNod
   return (
     <aside className="trap" aria-label="لا تخلطين">
       <p className="trap-h">
-        <WarnIcon />
+        <Icon name="Warning" />
         لا تخلطين
       </p>
       <p>
@@ -365,6 +366,7 @@ function Note({ b }: { b: NoteBlock }) {
   if (b.kind === 'link')
     return (
       <p className="xref">
+        <Icon name="LinkSimple" className="note-ic" />
         <Inline text={b.text} />{' '}
         {b.target && (
           <Link to={b.target.href} className="xref-link">
@@ -376,7 +378,10 @@ function Note({ b }: { b: NoteBlock }) {
   return (
     <div className={`aside-note ${b.kind}`}>
       <p>
-        <span className="badge">{b.kind === 'study' ? 'للتذكر · ليست من السلايدات' : 'سؤال نقاش'}</span>
+        <span className="badge">
+          {b.kind === 'study' && <Icon name="NotePencil" size={16} className="note-ic" />}
+          {b.kind === 'study' ? 'للتذكر · ليست من السلايدات' : 'سؤال نقاش'}
+        </span>
         <Inline text={b.text} />
       </p>
       {kids}

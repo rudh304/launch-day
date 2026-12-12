@@ -68,7 +68,7 @@ function Calc({ f, form }: { f: Formula; form: Form }) {
           <p className="calc-result">
             <Txt t={form.text.includes(' = ') ? form.text.split(' = ')[0] : form.steps ? form.text : 'النتيجة'} /> = <bdi dir="ltr">{fmt(result)}</bdi>
           </p>
-          {form.verdict && <p className="calc-verdict">حسب قواعد ص92: {verdictOf(form.verdict, result)}</p>}
+          {form.verdict && <p className="calc-verdict">حسب قواعد القسم 7.5: {verdictOf(form.verdict, result)}</p>}
         </div>
       )}
     </div>
@@ -85,7 +85,7 @@ export function FormulaView({ f }: { f: Formula }) {
       </h2>
       <p className="formula-src">
         <Link to={`/ch/${f.ch}#${sec.id}`}>
-          الفصل {f.ch} · {sec.num} <span className="page-chip">({sec.pageLabel})</span>
+          الفصل {f.ch} · {sec.num}
         </Link>
       </p>
       {f.lines && (
@@ -128,7 +128,7 @@ export function FormulaList() {
 
 export function Formulas() {
   return (
-    <RoomPage title="المعادلات" lead="كل معادلة بنصها من ملف المشروع، وزر «احسبي» يحسب بها نفسها. القيم الجاهزة من أمثلة السلايدات.">
+    <RoomPage title="المعادلات" icon="Calculator" lead="كل معادلة بنصها من ملف المشروع، وزر «احسبي» يحسب بها نفسها. القيم الجاهزة من أمثلة السلايدات.">
       <FormulaList />
     </RoomPage>
   )

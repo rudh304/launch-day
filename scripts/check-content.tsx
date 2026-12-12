@@ -1,16 +1,18 @@
 // npm run check:content
 // يقارن ما في content/chN.md بما يظهر فعلًا في صفحة الفصل المرسومة بالمكونات نفسها، ويتأكد أن لكل سؤال page
 // قسمًا في فصله، وأن جدول (1-1) كامل، وأن صفحات COVERAGE.md في أقسامها. يفشل عند أي نقص.
-import { readFileSync } from 'node:fs'
+import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { StaticRouter } from 'react-router-dom/server'
-import { CHAPTERS, checkFormulas, loadChapters, loadRoom, loadStory, readChapter, readStory, root } from './build-content'
+import { CHAPTERS, checkFormulas, checkIcons, loadChapters, loadRoom, loadStory, readChapter, readStory, root } from './build-content'
 import { FORMULAS } from '../src/room/formulas'
 import { isSeparatorRow, sectionForPage, splitRow } from '../src/content/parse'
 import { buildMap } from '../src/content/map'
 import type { Chapter } from '../src/content/types'
 import { ChapterView } from '../src/components/ChapterView'
+import { PAGE_REF, stripPages } from '../src/content/pages'
+import { LABS } from '../src/labs/registry'
 
 const errors: string[] = []
 const err = (m: string) => errors.push(m)
@@ -82,6 +84,8 @@ function checkWords(n: number, src: string, html: string) {
     .filter((l) => !isSeparatorRow(l))
     // أرقام عناصر ITTO ترسمها القائمة المرقمة نفسها
     .map((l) => (ITTO_LINE.test(l) ? l.replace(/(^|·\s+|:\*\*\s*)\d+\.\s/g, '$1') : l))
+    // أرقام الصفحات لا تظهر في الموقع
+    .map(stripPages)
     .join('\n')
     .replace(TAGS_RE, ' ')
     .replace(/\*\*/g, '')
@@ -95,13 +99,39 @@ function checkWords(n: number, src: string, html: string) {
   if (missing.length) err(`ف${n}: كلمات من الملف لا تظهر في الصفحة بعددها: ${missing.slice(0, 20).join('، ')}${missing.length > 20 ? ' …' : ''}`)
 }
 
+// ---------- أرقام الصفحات: للربط الداخلي فقط، ولا تظهر في أي نص معروض ----------
+const textOf = (html: string) => decode(html.replace(/<\/?(strong|em|bdi)\b[^>]*>/g, '').replace(/<[^>]+>/g, ' '))
+function noPages(where: string, text: string) {
+  const m = text.match(new RegExp(`.{0,25}${PAGE_REF.source}.{0,15}`, 'u'))
+  if (m) err(`رقم صفحة ظاهر في ${where}: «${m[0].trim()}»`)
+}
+// نصوص ثابتة في الكود (بلا التعليقات وأنماط regex مثل \(ص92\))
+function noPagesInSource(dir: string) {
+  for (const f of readdirSync(dir)) {
+    const path = join(dir, f)
+    if (statSync(path).isDirectory()) {
+      if (f !== 'data') noPagesInSource(path)
+      continue
+    }
+    if (!/\.tsx$/.test(f)) continue // مكونات العرض، أما ملفات .ts فمنطق ورسائل بناء
+    readFileSync(path, 'utf8')
+      .split('\n')
+      .forEach((line, i) => {
+        const code = line.replace(/\/\/.*$/, '').replace(/\{?\/\*.*?\*\/\}?/g, '').replace(/[\\]\(ص\d+/g, '')
+        if (PAGE_REF.test(code)) err(`رقم صفحة في نص ثابت: src/${path.slice(join(root, 'src').length + 1)}:${i + 1}`)
+      })
+  }
+}
+
 // ---------- الأسئلة ----------
 interface Q {
   id: string
   ch?: number
   page?: number
   type: string
-  parts?: { id?: string; ch: number; page: number }[]
+  why?: string
+  wrong?: (string | null)[]
+  parts?: { id?: string; ch: number; page: number; why?: string; wrong?: (string | null)[] }[]
 }
 
 function checkQuestions(chapters: Chapter[]) {
@@ -115,6 +145,11 @@ function checkQuestions(chapters: Chapter[]) {
   for (const q of qs) {
     if (q.type === 'case') (q.parts ?? []).forEach((p, i) => one(p.id ?? `${q.id}#${i + 1}`, p.ch, p.page))
     else one(q.id, q.ch, q.page)
+    // كل ما يُعرض من السؤال (لا page): بلا رقم صفحة، وwhy شرح لا رقم صفحة فقط
+    const shown = (o: object) => JSON.stringify(o, (k, v) => (k === 'page' || k === 'id' ? undefined : v))
+    noPages(`السؤال ${q.id}`, shown(q))
+    for (const x of q.type === 'case' ? (q.parts ?? []) : [q])
+      if (!x.why || !stripPages(x.why).replace(/[s.،]/g, '')) err(`سؤال ${q.id}: why رقم صفحة فقط بلا شرح`)
   }
   return { questions: qs.length, refs: n }
 }
@@ -145,6 +180,7 @@ async function renderMap(expected: { rows: number; total: number }) {
   const procs = countAttr(html, 'proc')
   if (areas !== expected.rows) err(`جدول (1-1): ${areas} مجالًا في الموقع، والمتوقع ${expected.rows}`)
   if (procs !== expected.total) err(`جدول (1-1): ${procs} عملية في الموقع، والمتوقع ${expected.total}`)
+  noPages('جدول (1-1)', textOf(html))
   return { areas, procs }
 }
 
@@ -198,6 +234,7 @@ for (const ch of chapters) {
   const html = render(<ChapterView chapter={ch} />, `/ch/${ch.n}`)
   const r = countRendered(html)
   for (const k of KEYS) if (s[k] !== r[k]) err(`ف${ch.n}: ${k} في الملف ${s[k]} وفي الموقع ${r[k]}`)
+  noPages(`صفحة الفصل ${ch.n}`, textOf(html))
   const leaked = html.match(TAGS_RE)
   if (leaked) err(`ف${ch.n}: وسوم ظاهرة في الصفحة: ${[...new Set(leaked)].join(' ')}`)
   checkWords(ch.n, src, html)
@@ -216,11 +253,15 @@ const mapSrc = checkMap(chapters)
 const mapSite = await renderMap(mapSrc)
 const cov = checkCoverage(chapters)
 checkFormulas(chapters).forEach(err)
+checkIcons(chapters).forEach(err)
+noPagesInSource(join(root, 'src'))
+for (const lab of LABS) noPages(`معمل ${lab.title}`, textOf(render(<lab.Component />, `/room/labs/${lab.id}`)))
 // القصة: نصوصها حرفية من STORY.md، وكل «الأداة» على قسم موجود (loadStory يفشل إن لم يجده)
 const story = loadStory(chapters)
 const storySrc = readStory()
 const storyTexts = [
   ...story.intro,
+  ...story.introButtonNotes,
   ...story.missions.flatMap((m) => m.segments.flatMap((x) => [x.text, x.tool])),
   ...story.closing.lines,
   story.closing.tool,
@@ -229,6 +270,7 @@ const storyTexts = [
   story.notes.closing,
 ]
 for (const t of storyTexts) if (!storySrc.includes(t)) err(`القصة: «${t.slice(0, 40)}…» ليس حرفيًا من STORY.md`)
+storyTexts.forEach((t) => noPages('القصة', t))
 const storyRefs = story.missions.reduce((a, m) => a + m.segments.reduce((b, x) => b + x.refs.length, 0), 0)
 const room = loadRoom(chapters)
 const ittoCards = room.cards.filter((c) => c.kind === 'itto').length
@@ -246,6 +288,7 @@ console.log(`غرفة الاجتماعات: ${room.cards.length} بطاقة OPA 
 console.log(`القصة: ${story.missions.length} مهمة · ${story.missions.reduce((a, m) => a + m.segments.length, 0)} مقطعًا · ${storyRefs} قسمًا في «الأداة» كلها موجودة`)
 console.log(`الأسئلة: ${q.questions} سؤالًا، ${q.refs} مرجع صفحة (مع أجزاء القضايا)`)
 console.log(`COVERAGE.md: ${cov} صفحة`)
+console.log('أرقام الصفحات: لا تظهر في الفصول ولا جدول (1-1) ولا المعامل ولا القصة ولا الأسئلة ولا نصوص الكود · أيقونات icons.json كلها موجودة وأقسامها موجودة')
 
 if (warnings.length) {
   console.log(`\n⚠ ${warnings.length} تنبيه (لا يُفشل الفحص):`)

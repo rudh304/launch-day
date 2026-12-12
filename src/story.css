@@ -21,6 +21,19 @@
   margin: 0.5rem 0;
   transform: rotate(-1deg);
 }
+/* الاختيار بين الطريقتين: تحت كل زر سطر توضيح بخط أصغر */
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin-top: 1.25rem;
+}
+.choice-note {
+  margin: 0.2rem 0 0;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
 .study-on {
   color: var(--exec);
   font-weight: 600;

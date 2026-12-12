@@ -218,7 +218,7 @@ export function Feedback({ q, ok }: { q: Item; ok: boolean }) {
       )}
       <p className="sec-link">
         <Link to={secHref(q.sec)}>
-          ← القسم <Inline text={secLabel(q.sec)} /> <span className="page-chip">(ص{q.page})</span>
+          ← القسم <Inline text={secLabel(q.sec)} />
         </Link>
       </p>
     </div>
