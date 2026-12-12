@@ -28,9 +28,10 @@ export function loadRoom(chapters = loadChapters()) {
   return { ...prepareQuestions(loadQuestions(), chapters), traps: collectTraps(chapters), cards: buildCards(chapters) }
 }
 
-export const readStory = () => readFileSync(join(root, 'STORY.md'), 'utf8')
+// نهايات الأسطر موحدة (git على ويندوز قد يُخرج الملفات بـCRLF)
+export const readStory = () => readFileSync(join(root, 'STORY.md'), 'utf8').replace(/\r/g, '')
 export const loadStory = (chapters = loadChapters()) => parseStory(readStory(), chapters)
-export const loadFooter = () => parseFooter(readFileSync(join(root, 'DESIGN.md'), 'utf8'))
+export const loadFooter = () => parseFooter(readFileSync(join(root, 'DESIGN.md'), 'utf8').replace(/\r/g, ''))
 export const loadLabs = (chapters = loadChapters()) => prepareLabs(chapters, readStory())
 
 // كل معادلة واسمها ومدخلاتها نصوص حرفية من فصلها، وقسمها موجود
