@@ -49,7 +49,7 @@ const shortLabel = (label: string) => label.replace(/\s+[A-Za-z].*$/, '')
 export function MapView() {
   const [tab, setTab] = useState(0)
   const { passed, study } = useStory()
-  // في وضع القصة: مجال فصل لم يُعتمد بعد باهت، وفي «أبغى أذاكر بس» كامل
+  // في وضع القصة: مجال فصل لم يُعتمد بعد باهت، وفي «مراجعة سريعة» كامل
   const faded = (a: MapArea) => a.hasChapter && !study && !passed.includes(a.num)
   const total = map.groups.reduce((n, _, i) => n + count(i), 0)
 

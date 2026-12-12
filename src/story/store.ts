@@ -1,11 +1,11 @@
-// حالة القصة: هل بدأت، و«أبغى أذاكر بس»، والمهام المعتمدة. في localStorage إن وُجد، وإلا في الذاكرة فقط
+// حالة القصة: هل بدأت، و«مراجعة سريعة»، والمهام المعتمدة. في localStorage إن وُجد، وإلا في الذاكرة فقط
 import { useSyncExternalStore } from 'react'
 import { load, save } from '../storage'
 import { MISSIONS } from './gate'
 
 export interface StoryState {
   started: boolean
-  study: boolean // «أبغى أذاكر بس»: كل شيء مفتوح بلا قفل
+  study: boolean // «مراجعة سريعة»: كل شيء مفتوح بلا قفل
   passed: number[] // المهام المعتمدة
 }
 

@@ -117,7 +117,7 @@ describe('العد التنازلي و«أنتِ هنا» والقفل', () => {
     expect(currentMission([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11])).toBeNull()
   })
 
-  it('القفل على القصة فقط، و«أبغى أذاكر بس» يفتح كل شيء', () => {
+  it('القفل على القصة فقط، و«مراجعة سريعة» يفتح كل شيء', () => {
     expect(isOpen(1, [], false)).toBe(true)
     expect(isOpen(2, [], false)).toBe(false)
     expect(isOpen(2, [1], false)).toBe(true)

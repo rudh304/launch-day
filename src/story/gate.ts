@@ -48,5 +48,5 @@ export const currentMission = (passed: number[]) => {
   return null
 }
 
-// القفل على القصة فقط: المهمة مفتوحة إن اعتُمدت التي قبلها، أو في «أبغى أذاكر بس»
+// القفل على القصة فقط: المهمة مفتوحة إن اعتُمدت التي قبلها، أو في «مراجعة سريعة»
 export const isOpen = (n: number, passed: number[], study: boolean) => study || n === 1 || passed.includes(n - 1)

@@ -57,7 +57,7 @@ export function MissionPage() {
             المهمة {n - 1}
           </Link>
           <button type="button" className="btn-text" onClick={() => setStudy(true)}>
-            أبغى أذاكر بس
+            مراجعة سريعة
           </button>
         </div>
       </Blocked>
