@@ -8,6 +8,7 @@ import { buildCards, collectTraps, prepareQuestions } from '../src/room/prepare'
 import { FORMULAS, literals } from '../src/room/formulas'
 import { parseStory } from '../src/story/prepare'
 import { prepareLabs } from '../src/labs/prepare'
+import { parseFooter } from '../src/story/footer'
 import type { Chapter } from '../src/content/types'
 
 export const root = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -29,6 +30,7 @@ export function loadRoom(chapters = loadChapters()) {
 
 export const readStory = () => readFileSync(join(root, 'STORY.md'), 'utf8')
 export const loadStory = (chapters = loadChapters()) => parseStory(readStory(), chapters)
+export const loadFooter = () => parseFooter(readFileSync(join(root, 'DESIGN.md'), 'utf8'))
 export const loadLabs = (chapters = loadChapters()) => prepareLabs(chapters, readStory())
 
 // كل معادلة واسمها ومدخلاتها نصوص حرفية من فصلها، وقسمها موجود
@@ -56,6 +58,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     const story = loadStory(chapters)
     writeFileSync(join(root, 'src', 'data', 'story.json'), JSON.stringify(story))
     writeFileSync(join(root, 'src', 'data', 'labs.json'), JSON.stringify(loadLabs(chapters)))
+    writeFileSync(join(root, 'src', 'data', 'footer.json'), JSON.stringify(loadFooter()))
     const secs = chapters.reduce((a, c) => a + c.sections.length, 0)
     console.log(`content: ${chapters.length} فصلًا · ${secs} قسمًا · جدول (1-1) ${map.areas.length} مجالات ← src/data/`)
     console.log(

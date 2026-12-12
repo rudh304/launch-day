@@ -1,4 +1,4 @@
-import { Fragment, useState, type DragEvent, type ReactNode } from 'react'
+import { Fragment, useState, type DragEvent, type KeyboardEvent, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { Inline } from '../components/Inline'
 import raw from '../data/labs.json'
@@ -46,11 +46,19 @@ export function usePlace<T extends string | number>(onPlace: (item: string, targ
       setPicked(id)
     },
   })
+  const drop = (t: T) => {
+    if (picked !== null) {
+      onPlace(picked, t)
+      setPicked(null)
+    }
+  }
   const target = (t: T) => ({
-    onClick: () => {
-      if (picked !== null) {
-        onPlace(picked, t)
-        setPicked(null)
+    onClick: () => drop(t),
+    // الأهداف التي ليست <button> (السلال) تعمل بلوحة المفاتيح أيضًا
+    onKeyDown: (e: KeyboardEvent) => {
+      if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault()
+        drop(t)
       }
     },
     onDragOver: (e: DragEvent) => e.preventDefault(),

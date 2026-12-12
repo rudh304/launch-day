@@ -306,9 +306,9 @@ a.gr-label:hover .gr-title {
 }
 
 /* جدول (1-1): مجال فصل لم يُعتمد بعد باهت في وضع القصة */
-.map-row.faded > span,
-.tab-areas li.faded {
-  opacity: 0.6;
+.map-row.faded .proc-link,
+.tab-areas li.faded .proc-link {
+  color: var(--muted);
 }
 
 .hand-label {

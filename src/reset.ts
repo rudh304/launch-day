@@ -4,7 +4,16 @@ import { PREFIX } from './storage'
 
 type Store = Pick<Storage, 'length' | 'key' | 'removeItem'>
 
-export function clearSiteStorage(stores: (Store | undefined)[] = [globalThis.localStorage, globalThis.sessionStorage]) {
+// قراءة التخزين نفسها قد ترمي (متصفح يمنعه)، فتكون داخل try
+const safe = (get: () => Store | undefined): Store | undefined => {
+  try {
+    return get()
+  } catch {
+    return undefined
+  }
+}
+
+export function clearSiteStorage(stores: (Store | undefined)[] = [safe(() => globalThis.localStorage), safe(() => globalThis.sessionStorage)]) {
   for (const s of stores) {
     try {
       if (!s) continue

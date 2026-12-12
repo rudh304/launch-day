@@ -19,6 +19,7 @@ import { Formulas } from './pages/room/Formulas'
 import { Night } from './pages/room/Night'
 import { SectionQuiz } from './pages/room/SectionQuiz'
 import { RouteFocus } from './components/RouteFocus'
+import { SiteFooter } from './components/SiteFooter'
 import './styles.css'
 import './room.css'
 import './story.css'
@@ -51,6 +52,7 @@ createRoot(document.getElementById('root')!).render(
         <Route path="/room/section/:ch/:sec" element={<SectionQuiz />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      <SiteFooter />
     </BrowserRouter>
   </StrictMode>,
 )

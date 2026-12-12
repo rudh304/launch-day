@@ -33,6 +33,20 @@ describe('تصفير التقدم', () => {
     expect(session.keys()).toEqual(['session-other'])
   })
 
+  it('لا ينهار إن كانت قراءة localStorage نفسها ترمي (متصفح يمنع التخزين)', () => {
+    const boom = () => {
+      throw new Error('SecurityError')
+    }
+    Object.defineProperty(globalThis, 'localStorage', { get: boom, configurable: true })
+    Object.defineProperty(globalThis, 'sessionStorage', { get: boom, configurable: true })
+    try {
+      expect(() => clearSiteStorage()).not.toThrow()
+    } finally {
+      delete (globalThis as Record<string, unknown>).localStorage
+      delete (globalThis as Record<string, unknown>).sessionStorage
+    }
+  })
+
   it('لا ينهار إن كان التخزين غير متاح', () => {
     const broken = {
       get length(): number {

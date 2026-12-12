@@ -873,9 +873,16 @@ a.proc-link:hover {
 .map-empty {
   color: var(--line);
 }
+/* الباهت باللون الثانوي (5:1) لا بالشفافية، حتى يبقى مقروءًا */
 .map-row.dim > span,
-.tab-areas li.dim {
-  opacity: 0.55;
+.map-row.dim .proc-link,
+.tab-areas li.dim,
+.tab-areas li.dim .proc-link {
+  color: var(--muted);
+  background: rgb(211 195 165 / 0.12);
+}
+.tab-areas li.dim .proc-link {
+  background: none;
 }
 .map-total {
   margin-top: 1rem;
@@ -989,4 +996,60 @@ a.proc-link:hover {
 main:focus,
 main h1:focus {
   outline: none;
+}
+
+/* تذييل الموقع (مثل رَصين وطلب واحد): هادئ في آخر الصفحة، بلا صندوق، بخط فاصل رفيع فوقه */
+.site-foot {
+  margin: 0 auto;
+  padding: 22px var(--gutter) 24px;
+  max-width: 520px;
+  text-align: center;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+.site-foot p {
+  margin: 0;
+}
+.sf-verse {
+  display: grid;
+  gap: 2px;
+  font-family: 'Amiri', serif;
+  font-size: 1.15rem;
+  line-height: 1.9;
+  color: var(--text);
+}
+.sf-poet {
+  margin-top: 2px !important;
+  font-size: 0.8rem;
+}
+.sf-dua {
+  margin-top: 14px !important;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.sf-sign {
+  margin-top: 8px !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--text);
+}
+.sf-links {
+  margin-top: 6px !important;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+.sf-links a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--muted);
+}
+.sf-links a:hover,
+.sf-links a:focus-visible {
+  color: var(--text);
 }
